@@ -5,7 +5,7 @@
    <VSEOCLASS>
     <CLSNAME>ZCL_ABAPPDF_FORMS</CLSNAME>
     <LANGU>E</LANGU>
-    <DESCRIPT>abapPDF Cloud form repository</DESCRIPT>
+    <DESCRIPT>ABAPpdf Cloud form repository</DESCRIPT>
     <STATE>1</STATE>
     <CLSCCINCL>X</CLSCCINCL>
     <FIXPT>X</FIXPT>

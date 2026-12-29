@@ -5,7 +5,7 @@
    <VSEOCLASS>
     <CLSNAME>ZCX_ABAPPDF</CLSNAME>
     <LANGU>E</LANGU>
-    <DESCRIPT>abapPDF checked exception</DESCRIPT>
+    <DESCRIPT>ABAPpdf checked exception</DESCRIPT>
     <CATEGORY>40</CATEGORY>
     <STATE>1</STATE>
     <CLSCCINCL>X</CLSCCINCL>

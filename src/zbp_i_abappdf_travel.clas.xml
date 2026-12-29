@@ -5,7 +5,7 @@
    <VSEOCLASS>
     <CLSNAME>ZBP_I_ABAPPDF_TRAVEL</CLSNAME>
     <LANGU>E</LANGU>
-    <DESCRIPT>abapPDF travel behavior</DESCRIPT>
+    <DESCRIPT>ABAPpdf travel behavior</DESCRIPT>
     <STATE>1</STATE>
     <CLSCCINCL>X</CLSCCINCL>
     <FIXPT>X</FIXPT>

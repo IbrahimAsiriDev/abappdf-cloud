@@ -5,7 +5,7 @@
    <DDLS>
     <DDLNAME>ZI_ABAPPDF_TRAVEL</DDLNAME>
     <DDLANGUAGE>E</DDLANGUAGE>
-    <DDTEXT>abapPDF travel</DDTEXT>
+    <DDTEXT>ABAPpdf travel</DDTEXT>
     <SOURCE_TYPE>W</SOURCE_TYPE>
    </DDLS>
   </asx:values>

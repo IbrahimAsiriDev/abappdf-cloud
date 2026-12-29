@@ -179,6 +179,9 @@ CLASS zcl_abappdf_http IMPLEMENTATION.
     DATA ls_template TYPE zcl_abappdf_forms=>ty_template.
     DATA lr_node TYPE REF TO data.
     DATA lr_page TYPE REF TO data.
+    "String, not c(1): a JSON list is built in these.
+    DATA lv_json TYPE string.
+    DATA lv_sep TYPE string.
 
     lv_method = to_upper( request->get_method( ) ).
     lt_parts = path_parts( request ).
@@ -238,8 +241,7 @@ CLASS zcl_abappdf_http IMPLEMENTATION.
     IF lines( lt_parts ) = 1.
       CASE lv_method.
         WHEN 'GET'.
-          DATA(lv_json) = '['.
-          DATA(lv_sep) = ''.
+          lv_json = `[`.
           LOOP AT zcl_abappdf_forms=>list_forms( ) INTO ls_form.
             lv_json = lv_json && lv_sep && form_json( ls_form ).
             lv_sep = ','.

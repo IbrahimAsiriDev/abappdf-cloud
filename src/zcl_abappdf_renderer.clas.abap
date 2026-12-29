@@ -72,8 +72,21 @@ CLASS zcl_abappdf_renderer DEFINITION
         hr       TYPE abap_bool,
         flow     TYPE i,
         valign   TYPE string,
+        image    TYPE string,
+        fit      TYPE string,
       END OF ty_box,
       ty_boxes TYPE STANDARD TABLE OF ty_box WITH EMPTY KEY,
+      "One image XObject of the document. A PNG with transparency has a second entry, its soft mask.
+      BEGIN OF ty_image,
+        src    TYPE string,
+        dict   TYPE string,
+        data   TYPE xstring,
+        width  TYPE i,
+        height TYPE i,
+        mask   TYPE i,
+        alpha  TYPE xstring,
+      END OF ty_image,
+      ty_images TYPE STANDARD TABLE OF ty_image WITH EMPTY KEY,
       BEGIN OF ty_grow,
         flow   TYPE i,
         top    TYPE decfloat34,
@@ -264,6 +277,69 @@ CLASS zcl_abappdf_renderer DEFINITION
         VALUE(rv_pdf)  TYPE xstring
       RAISING
         zcx_abappdf.
+
+    "! Image box: JPEG and PNG data URLs; anything else is a light placeholder.
+    CLASS-METHODS image_ops
+      IMPORTING
+        is_box        TYPE ty_box
+        iv_x          TYPE decfloat34
+        iv_y          TYPE decfloat34
+        iv_w          TYPE decfloat34
+        iv_h          TYPE decfloat34
+      RETURNING
+        VALUE(rv_ops) TYPE string.
+
+    "! Index of the image in gt_images (0 when the source cannot be printed).
+    CLASS-METHODS load_image
+      IMPORTING
+        iv_src          TYPE string
+      RETURNING
+        VALUE(rv_index) TYPE i.
+
+    CLASS-METHODS parse_jpeg
+      IMPORTING
+        iv_data  TYPE xstring
+      CHANGING
+        cs_image TYPE ty_image.
+
+    CLASS-METHODS parse_png
+      IMPORTING
+        iv_data  TYPE xstring
+      CHANGING
+        cs_image TYPE ty_image.
+
+    CLASS-METHODS split_alpha
+      IMPORTING
+        iv_idat   TYPE xstring
+        iv_width  TYPE i
+        iv_height TYPE i
+        iv_colors TYPE i
+      EXPORTING
+        ev_color  TYPE xstring
+        ev_alpha  TYPE xstring.
+
+    CLASS-METHODS zlib_pack
+      IMPORTING
+        iv_data        TYPE xstring
+      RETURNING
+        VALUE(rv_zlib) TYPE xstring.
+
+    CLASS-METHODS adler32
+      IMPORTING
+        iv_data       TYPE xstring
+      RETURNING
+        VALUE(rv_sum) TYPE xstring.
+
+    CLASS-METHODS bytes_int
+      IMPORTING
+        iv_data       TYPE xstring
+        iv_off        TYPE i
+        iv_len        TYPE i
+      RETURNING
+        VALUE(rv_int) TYPE i.
+
+    "Images of the document being rendered.
+    CLASS-DATA gt_images TYPE ty_images.
 ENDCLASS.
 
 
@@ -296,6 +372,7 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
     DATA lv_page_w_px TYPE decfloat34.
     DATA lv_band TYPE decfloat34.
 
+    CLEAR gt_images.
     ls_page = is_page.
     IF ls_page-page_size IS INITIAL.
       ls_page-page_size = zcl_abappdf_config=>page_a4.
@@ -558,6 +635,9 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
     DATA lv_design_h TYPE decfloat34.
     DATA ls_grow TYPE ty_grow.
     DATA lt_grow TYPE ty_grows.
+    DATA lv_img TYPE i.
+    DATA lv_img_end TYPE i.
+    DATA lv_img_tag TYPE string.
 
     lv_html = iv_html.
     REPLACE ALL OCCURRENCES OF '<script' IN lv_html WITH '<script'.
@@ -645,6 +725,21 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
             ls_box-size = px_to_pt( ls_box-size ).
           ENDIF.
           ls_box-text = plain_text( lv_inner ).
+          "An image object: the designer writes one <img> with object-fit into the box.
+          lv_img = find( val = to_lower( lv_inner ) sub = '<img' ).
+          IF lv_img >= 0.
+            lv_img_end = find( val = lv_inner sub = '>' off = lv_img ).
+            IF lv_img_end > lv_img.
+              lv_img_tag = substring( val = lv_inner off = lv_img len = lv_img_end - lv_img + 1 ).
+              ls_box-image = html_attr( iv_tag = lv_img_tag iv_name = 'src' ).
+              ls_box-fit = to_lower( style_prop(
+                iv_style = html_attr( iv_tag = lv_img_tag iv_name = 'style' )
+                iv_name  = 'object-fit' ) ).
+              IF ls_box-image IS INITIAL.
+                ls_box-image = `-`.
+              ENDIF.
+            ENDIF.
+          ENDIF.
           lv_gt = find( val = lv_html sub = '>' off = lv_at ).
           IF lv_gt > lv_at.
             lv_open = substring( val = lv_html off = lv_at len = lv_gt - lv_at + 1 ).
@@ -1452,6 +1547,9 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
       rv_ops = rv_ops && is_box-fill && | rg{ lv_nl }| &&
         |{ num2( lv_x ) } { num2( lv_y ) } { num2( lv_w ) } { num2( lv_h ) } re f{ lv_nl }|.
     ENDIF.
+    IF is_box-image IS NOT INITIAL.
+      rv_ops = rv_ops && image_ops( is_box = is_box iv_x = lv_x iv_y = lv_y iv_w = lv_w iv_h = lv_h ).
+    ENDIF.
     lv_bar_h = lv_h.
     IF is_box-code = 'qr' OR is_box-code = 'code128'.
       IF is_box-code = 'code128' AND is_box-hr = abap_true.
@@ -1678,6 +1776,11 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
     DATA lv_id TYPE i.
     DATA lv_next TYPE i.
     DATA lt_font TYPE string_table.
+    DATA lv_xobjects TYPE string.
+    DATA lv_first_image TYPE i.
+    DATA ls_image TYPE ty_image.
+    DATA lv_dict TYPE string.
+    DATA lv_hex TYPE string.
     lv_nl = cl_abap_char_utilities=>newline.
     lv_first_font = 3 + lines( it_pages ) * 2.
     lv_next = lv_first_font.
@@ -1689,6 +1792,14 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
         lv_next = lv_next + 1.
       ENDIF.
     ENDLOOP.
+    "Images follow the fonts: image n is object lv_first_image + n - 1, named /Im<n>.
+    lv_first_image = lv_next.
+    LOOP AT gt_images INTO ls_image.
+      lv_xobjects = lv_xobjects && |/Im{ sy-tabix } { lv_first_image + sy-tabix - 1 } 0 R |.
+    ENDLOOP.
+    IF lv_xobjects IS NOT INITIAL.
+      lv_xobjects = | /XObject << { lv_xobjects }>>|.
+    ENDIF.
     DO lines( it_pages ) TIMES.
       lv_kids = lv_kids && |{ 3 + ( sy-index - 1 ) * 2 } 0 R |.
     ENDDO.
@@ -1702,7 +1813,7 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
     APPEND |2 0 obj{ lv_nl }<< /Type /Pages /Kids [{ lv_kids }] /Count { lines( it_pages ) } >>{ lv_nl }endobj{ lv_nl }| TO lt_objects.
     lv_p = 0.
     LOOP AT it_pages INTO lv_page.
-      APPEND |{ 3 + lv_p * 2 } 0 obj{ lv_nl }<< /Type /Page /Parent 2 0 R /MediaBox [0 0 { num2( iv_width ) } { num2( iv_height ) }] /Contents { 4 + lv_p * 2 } 0 R /Resources << /Font << { lv_fonts } >> >> >>{ lv_nl }endobj{ lv_nl }| TO lt_objects.
+      APPEND |{ 3 + lv_p * 2 } 0 obj{ lv_nl }<< /Type /Page /Parent 2 0 R /MediaBox [0 0 { num2( iv_width ) } { num2( iv_height ) }] /Contents { 4 + lv_p * 2 } 0 R /Resources << /Font << { lv_fonts } >>{ lv_xobjects } >> >>{ lv_nl }endobj{ lv_nl }| TO lt_objects.
       APPEND |{ 4 + lv_p * 2 } 0 obj{ lv_nl }<< /Length { strlen( lv_page ) } >>{ lv_nl }stream{ lv_nl }{ lv_page }endstream{ lv_nl }endobj{ lv_nl }| TO lt_objects.
       lv_p = lv_p + 1.
     ENDLOOP.
@@ -1716,6 +1827,17 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
       ELSE.
         APPEND |{ lv_id } 0 obj{ lv_nl }<< /Type /Font /Subtype /Type1 /BaseFont /{ lv_face } /Encoding /WinAnsiEncoding >>{ lv_nl }endobj{ lv_nl }| TO lt_objects.
       ENDIF.
+    ENDLOOP.
+    "The PDF is written as text, so image data goes in hex (ASCIIHexDecode before the image filter).
+    LOOP AT gt_images INTO ls_image.
+      lv_dict = ls_image-dict.
+      IF ls_image-mask > 0.
+        lv_dict = |{ lv_dict } /SMask { lv_first_image + ls_image-mask - 1 } 0 R|.
+      ENDIF.
+      lv_hex = ls_image-data.
+      lv_hex = lv_hex && '>'.
+      APPEND |{ lv_first_image + sy-tabix - 1 } 0 obj{ lv_nl }<< { lv_dict } /Length { strlen( lv_hex ) } >>{ lv_nl }| &&
+        |stream{ lv_nl }{ lv_hex }{ lv_nl }endstream{ lv_nl }endobj{ lv_nl }| TO lt_objects.
     ENDLOOP.
     lv_header = |%PDF-1.4{ lv_nl }|.
     lv_xref = |xref{ lv_nl }0 { lines( lt_objects ) + 1 }{ lv_nl }0000000000 65535 f { lv_nl }|.
@@ -1733,6 +1855,366 @@ CLASS zcl_abappdf_renderer IMPLEMENTATION.
     rv_pdf = cl_abap_conv_codepage=>create_out( )->convert(
       lv_header && lv_body && lv_xref &&
       |trailer{ lv_nl }<< /Size { lines( lt_objects ) + 1 } /Root 1 0 R >>{ lv_nl }startxref{ lv_nl }{ lv_xref_at }{ lv_nl }%%EOF| ).
+  ENDMETHOD.
+
+  METHOD image_ops.
+    DATA lv_index TYPE i.
+    DATA ls_image TYPE ty_image.
+    DATA lv_sx TYPE decfloat34.
+    DATA lv_sy TYPE decfloat34.
+    DATA lv_s TYPE decfloat34.
+    DATA lv_dw TYPE decfloat34.
+    DATA lv_dh TYPE decfloat34.
+    DATA lv_nl TYPE string.
+    lv_nl = cl_abap_char_utilities=>newline.
+    lv_index = load_image( is_box-image ).
+    IF lv_index <= 0.
+      rv_ops = |0.93 0.95 0.96 rg { num2( iv_x ) } { num2( iv_y ) } { num2( iv_w ) } { num2( iv_h ) } re f{ lv_nl }|.
+      RETURN.
+    ENDIF.
+    READ TABLE gt_images INTO ls_image INDEX lv_index.
+    lv_sx = iv_w / ls_image-width.
+    lv_sy = iv_h / ls_image-height.
+    CASE is_box-fit.
+      WHEN 'fill'.
+        lv_dw = iv_w.
+        lv_dh = iv_h.
+      WHEN 'cover'.
+        lv_s = nmax( val1 = lv_sx val2 = lv_sy ).
+        lv_dw = ls_image-width * lv_s.
+        lv_dh = ls_image-height * lv_s.
+      WHEN OTHERS.
+        lv_s = nmin( val1 = lv_sx val2 = lv_sy ).
+        lv_dw = ls_image-width * lv_s.
+        lv_dh = ls_image-height * lv_s.
+    ENDCASE.
+    rv_ops = |q { num2( lv_dw ) } 0 0 { num2( lv_dh ) } { num2( iv_x + ( iv_w - lv_dw ) / 2 ) } | &&
+      |{ num2( iv_y + ( iv_h - lv_dh ) / 2 ) } cm /Im{ lv_index } Do Q{ lv_nl }|.
+  ENDMETHOD.
+
+
+  METHOD load_image.
+    DATA ls_image TYPE ty_image.
+    DATA ls_mask TYPE ty_image.
+    DATA lv_comma TYPE i.
+    DATA lv_head TYPE string.
+    DATA lv_data TYPE xstring.
+
+    READ TABLE gt_images TRANSPORTING NO FIELDS WITH KEY src = iv_src.
+    IF sy-subrc = 0.
+      rv_index = sy-tabix.
+      RETURN.
+    ENDIF.
+    IF to_lower( iv_src ) NP 'data:image/*;base64,*'.
+      RETURN.
+    ENDIF.
+    lv_comma = find( val = iv_src sub = ',' ).
+    lv_head = to_lower( substring( val = iv_src len = lv_comma ) ).
+    TRY.
+        lv_data = cl_web_http_utility=>decode_x_base64( substring( val = iv_src off = lv_comma + 1 ) ).
+      CATCH cx_root.
+        RETURN.
+    ENDTRY.
+    IF lv_data IS INITIAL.
+      RETURN.
+    ENDIF.
+    ls_image-src = iv_src.
+    IF lv_head CS 'jpeg' OR lv_head CS 'jpg'.
+      parse_jpeg( EXPORTING iv_data = lv_data CHANGING cs_image = ls_image ).
+    ELSEIF lv_head CS 'png'.
+      parse_png( EXPORTING iv_data = lv_data CHANGING cs_image = ls_image ).
+    ENDIF.
+    IF ls_image-dict IS INITIAL OR ls_image-width <= 0 OR ls_image-height <= 0.
+      RETURN.
+    ENDIF.
+    IF ls_image-alpha IS NOT INITIAL.
+      "PNG transparency: the mask is its own image object, linked as the soft mask.
+      ls_mask-src = |mask:{ lines( gt_images ) + 1 }|.
+      ls_mask-data = ls_image-alpha.
+      ls_mask-width = ls_image-width.
+      ls_mask-height = ls_image-height.
+      ls_mask-dict = |/Type /XObject /Subtype /Image /Width { ls_image-width } /Height { ls_image-height } | &&
+                     |/ColorSpace /DeviceGray /BitsPerComponent 8 /Filter [/ASCIIHexDecode /FlateDecode] | &&
+                     |/DecodeParms [null << /Predictor 15 /Colors 1 /BitsPerComponent 8 /Columns { ls_image-width } >>]|.
+      APPEND ls_mask TO gt_images.
+      ls_image-mask = lines( gt_images ).
+      CLEAR ls_image-alpha.
+    ENDIF.
+    APPEND ls_image TO gt_images.
+    rv_index = lines( gt_images ).
+  ENDMETHOD.
+
+
+  METHOD bytes_int.
+    DATA lv_x TYPE x LENGTH 1.
+    DATA lv_i TYPE i.
+    DATA lv_off TYPE i.
+    IF iv_off < 0 OR iv_off + iv_len > xstrlen( iv_data ).
+      RETURN.
+    ENDIF.
+    DO iv_len TIMES.
+      lv_off = iv_off + sy-index - 1.
+      lv_x = iv_data+lv_off(1).
+      lv_i = lv_x.
+      rv_int = rv_int * 256 + lv_i.
+    ENDDO.
+  ENDMETHOD.
+
+
+  METHOD parse_jpeg.
+    DATA lv_len TYPE i.
+    DATA lv_pos TYPE i.
+    DATA lv_marker TYPE i.
+    DATA lv_seg TYPE i.
+    DATA lv_space TYPE string.
+
+    lv_len = xstrlen( iv_data ).
+    IF lv_len < 4 OR bytes_int( iv_data = iv_data iv_off = 0 iv_len = 2 ) <> 65496.
+      RETURN.
+    ENDIF.
+    lv_pos = 2.
+    WHILE lv_pos + 4 <= lv_len.
+      IF bytes_int( iv_data = iv_data iv_off = lv_pos iv_len = 1 ) <> 255.
+        lv_pos = lv_pos + 1.
+        CONTINUE.
+      ENDIF.
+      lv_marker = bytes_int( iv_data = iv_data iv_off = lv_pos + 1 iv_len = 1 ).
+      IF lv_marker = 255.
+        lv_pos = lv_pos + 1.
+        CONTINUE.
+      ENDIF.
+      IF lv_marker = 216 OR lv_marker = 1 OR ( lv_marker >= 208 AND lv_marker <= 215 ).
+        lv_pos = lv_pos + 2.
+        CONTINUE.
+      ENDIF.
+      lv_seg = bytes_int( iv_data = iv_data iv_off = lv_pos + 2 iv_len = 2 ).
+      IF lv_marker >= 192 AND lv_marker <= 207 AND lv_marker <> 196 AND lv_marker <> 200 AND lv_marker <> 204.
+        cs_image-height = bytes_int( iv_data = iv_data iv_off = lv_pos + 5 iv_len = 2 ).
+        cs_image-width = bytes_int( iv_data = iv_data iv_off = lv_pos + 7 iv_len = 2 ).
+        CASE bytes_int( iv_data = iv_data iv_off = lv_pos + 9 iv_len = 1 ).
+          WHEN 1.
+            lv_space = `/DeviceGray`.
+          WHEN 4.
+            lv_space = `/DeviceCMYK /Decode [1 0 1 0 1 0 1 0]`.
+          WHEN OTHERS.
+            lv_space = `/DeviceRGB`.
+        ENDCASE.
+        cs_image-data = iv_data.
+        cs_image-dict = |/Type /XObject /Subtype /Image /Width { cs_image-width } /Height { cs_image-height } | &&
+                        |/ColorSpace { lv_space } /BitsPerComponent 8 /Filter [/ASCIIHexDecode /DCTDecode]|.
+        RETURN.
+      ENDIF.
+      IF lv_seg < 2.
+        RETURN.
+      ENDIF.
+      lv_pos = lv_pos + 2 + lv_seg.
+    ENDWHILE.
+  ENDMETHOD.
+
+
+  METHOD parse_png.
+    DATA lv_len TYPE i.
+    DATA lv_pos TYPE i.
+    DATA lv_chunk TYPE i.
+    DATA lv_type TYPE xstring.
+    DATA lv_part TYPE xstring.
+    DATA lv_idat TYPE xstring.
+    DATA lv_palette TYPE xstring.
+    DATA lv_depth TYPE i.
+    DATA lv_ctype TYPE i.
+    DATA lv_interlace TYPE i.
+    DATA lv_colors TYPE i.
+    DATA lv_space TYPE string.
+    DATA lv_off TYPE i.
+    DATA lv_hex TYPE string.
+    DATA lv_color TYPE xstring.
+    DATA lv_alpha TYPE xstring.
+    DATA lv_sign TYPE xstring.
+
+    lv_len = xstrlen( iv_data ).
+    IF lv_len < 33.
+      RETURN.
+    ENDIF.
+    lv_sign = iv_data(8).
+    IF lv_sign <> '89504E470D0A1A0A'.
+      RETURN.
+    ENDIF.
+    lv_pos = 8.
+    WHILE lv_pos + 8 <= lv_len.
+      lv_chunk = bytes_int( iv_data = iv_data iv_off = lv_pos iv_len = 4 ).
+      lv_off = lv_pos + 4.
+      lv_type = iv_data+lv_off(4).
+      lv_off = lv_pos + 8.
+      IF lv_chunk < 0 OR lv_off + lv_chunk > lv_len.
+        RETURN.
+      ENDIF.
+      CLEAR lv_part.
+      IF lv_chunk > 0.
+        lv_part = iv_data+lv_off(lv_chunk).
+      ENDIF.
+      CASE lv_type.
+        WHEN '49484452'.
+          cs_image-width = bytes_int( iv_data = lv_part iv_off = 0 iv_len = 4 ).
+          cs_image-height = bytes_int( iv_data = lv_part iv_off = 4 iv_len = 4 ).
+          lv_depth = bytes_int( iv_data = lv_part iv_off = 8 iv_len = 1 ).
+          lv_ctype = bytes_int( iv_data = lv_part iv_off = 9 iv_len = 1 ).
+          lv_interlace = bytes_int( iv_data = lv_part iv_off = 12 iv_len = 1 ).
+        WHEN '504C5445'.
+          lv_palette = lv_part.
+        WHEN '49444154'.
+          CONCATENATE lv_idat lv_part INTO lv_idat IN BYTE MODE.
+        WHEN '49454E44'.
+          EXIT.
+      ENDCASE.
+      lv_pos = lv_off + lv_chunk + 4.
+    ENDWHILE.
+
+    "Non-interlaced PNG only; the designer re-encodes other PNG files on upload.
+    IF lv_interlace <> 0 OR lv_idat IS INITIAL.
+      RETURN.
+    ENDIF.
+    CASE lv_ctype.
+      WHEN 0.
+        lv_colors = 1.
+        lv_space = `/DeviceGray`.
+      WHEN 2.
+        lv_colors = 3.
+        lv_space = `/DeviceRGB`.
+      WHEN 3.
+        IF lv_palette IS INITIAL.
+          RETURN.
+        ENDIF.
+        lv_colors = 1.
+        lv_hex = lv_palette.
+        lv_space = |[/Indexed /DeviceRGB { xstrlen( lv_palette ) / 3 - 1 } <{ lv_hex }>]|.
+      WHEN 4 OR 6.
+        "Colour with transparency: split into a colour image and a soft mask.
+        IF lv_depth <> 8.
+          RETURN.
+        ENDIF.
+        IF lv_ctype = 6.
+          lv_colors = 3.
+          lv_space = `/DeviceRGB`.
+        ELSE.
+          lv_colors = 1.
+          lv_space = `/DeviceGray`.
+        ENDIF.
+        split_alpha( EXPORTING iv_idat = lv_idat iv_width = cs_image-width
+                               iv_height = cs_image-height iv_colors = lv_colors
+                     IMPORTING ev_color = lv_color ev_alpha = lv_alpha ).
+        IF lv_color IS INITIAL OR lv_alpha IS INITIAL.
+          RETURN.
+        ENDIF.
+        lv_idat = lv_color.
+        cs_image-alpha = lv_alpha.
+      WHEN OTHERS.
+        RETURN.
+    ENDCASE.
+    cs_image-data = lv_idat.
+    cs_image-dict = |/Type /XObject /Subtype /Image /Width { cs_image-width } /Height { cs_image-height } | &&
+                    |/ColorSpace { lv_space } /BitsPerComponent { lv_depth } /Filter [/ASCIIHexDecode /FlateDecode] | &&
+                    |/DecodeParms [null << /Predictor 15 /Colors { lv_colors } /BitsPerComponent { lv_depth } | &&
+                    |/Columns { cs_image-width } >>]|.
+  ENDMETHOD.
+
+
+  METHOD split_alpha.
+    "PNG filters work per channel, so filtered bytes can be split without unfiltering.
+    DATA lv_len TYPE i.
+    DATA lv_raw TYPE xstring.
+    DATA lv_plain TYPE xstring.
+    DATA lv_pos TYPE i.
+    DATA lv_row_c TYPE xstring.
+    DATA lv_row_a TYPE xstring.
+    DATA lv_px TYPE xstring.
+    DATA lv_a TYPE xstring.
+    DATA lt_color TYPE STANDARD TABLE OF xstring WITH EMPTY KEY.
+    DATA lt_alpha TYPE STANDARD TABLE OF xstring WITH EMPTY KEY.
+    DATA lv_all TYPE xstring.
+
+    CLEAR: ev_color, ev_alpha.
+    lv_len = xstrlen( iv_idat ) - 6.
+    IF lv_len <= 0 OR iv_width <= 0 OR iv_height <= 0.
+      RETURN.
+    ENDIF.
+    lv_raw = iv_idat+2(lv_len).
+    TRY.
+        cl_abap_gzip=>decompress_binary( EXPORTING gzip_in = lv_raw IMPORTING raw_out = lv_plain ).
+      CATCH cx_root.
+        RETURN.
+    ENDTRY.
+    IF xstrlen( lv_plain ) < iv_height * ( 1 + iv_width * ( iv_colors + 1 ) ).
+      RETURN.
+    ENDIF.
+    DO iv_height TIMES.
+      lv_row_c = lv_plain+lv_pos(1).
+      lv_row_a = lv_row_c.
+      lv_pos = lv_pos + 1.
+      DO iv_width TIMES.
+        lv_px = lv_plain+lv_pos(iv_colors).
+        lv_pos = lv_pos + iv_colors.
+        lv_a = lv_plain+lv_pos(1).
+        lv_pos = lv_pos + 1.
+        CONCATENATE lv_row_c lv_px INTO lv_row_c IN BYTE MODE.
+        CONCATENATE lv_row_a lv_a INTO lv_row_a IN BYTE MODE.
+      ENDDO.
+      APPEND lv_row_c TO lt_color.
+      APPEND lv_row_a TO lt_alpha.
+    ENDDO.
+    CONCATENATE LINES OF lt_color INTO lv_all IN BYTE MODE.
+    ev_color = zlib_pack( lv_all ).
+    CLEAR lv_all.
+    CONCATENATE LINES OF lt_alpha INTO lv_all IN BYTE MODE.
+    ev_alpha = zlib_pack( lv_all ).
+  ENDMETHOD.
+
+
+  METHOD zlib_pack.
+    "cl_abap_gzip writes raw deflate; PDF needs the zlib header and checksum around it.
+    DATA lv_head TYPE x LENGTH 2 VALUE '789C'.
+    DATA lv_deflate TYPE xstring.
+    DATA lv_sum TYPE xstring.
+
+    TRY.
+        cl_abap_gzip=>compress_binary( EXPORTING raw_in = iv_data IMPORTING gzip_out = lv_deflate ).
+      CATCH cx_root.
+        RETURN.
+    ENDTRY.
+    IF lv_deflate IS INITIAL.
+      RETURN.
+    ENDIF.
+    lv_sum = adler32( iv_data ).
+    CONCATENATE lv_head lv_deflate lv_sum INTO rv_zlib IN BYTE MODE.
+  ENDMETHOD.
+
+
+  METHOD adler32.
+    DATA lv_a TYPE i VALUE 1.
+    DATA lv_b TYPE i.
+    DATA lv_x TYPE x LENGTH 1.
+    DATA lv_i TYPE i.
+    DATA lv_pos TYPE i.
+    DATA lv_len TYPE i.
+    DATA lv_n TYPE i.
+    DATA lv_hi TYPE x LENGTH 2.
+    DATA lv_lo TYPE x LENGTH 2.
+
+    lv_len = xstrlen( iv_data ).
+    WHILE lv_pos < lv_len.
+      lv_n = nmin( val1 = 1000 val2 = lv_len - lv_pos ).
+      DO lv_n TIMES.
+        lv_x = iv_data+lv_pos(1).
+        lv_i = lv_x.
+        lv_a = lv_a + lv_i.
+        lv_b = lv_b + lv_a.
+        lv_pos = lv_pos + 1.
+      ENDDO.
+      lv_a = lv_a MOD 65521.
+      lv_b = lv_b MOD 65521.
+    ENDWHILE.
+    lv_hi = lv_b.
+    lv_lo = lv_a.
+    CONCATENATE lv_hi lv_lo INTO rv_sum IN BYTE MODE.
   ENDMETHOD.
 
 ENDCLASS.

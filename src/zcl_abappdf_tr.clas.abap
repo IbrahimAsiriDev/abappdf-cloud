@@ -221,7 +221,7 @@ CLASS zcl_abappdf_tr IMPLEMENTATION.
           lv_chosen = CONV #( iv_request ).
           lo_manager->set_transport( lv_chosen ).
         ELSE.
-          lv_desc = |abapPDF { iv_table }|.
+          lv_desc = |ABAPpdf { iv_table }|.
           lv_chosen = lo_manager->create( lv_desc ).
           lo_manager->set_transport( lv_chosen ).
         ENDIF.

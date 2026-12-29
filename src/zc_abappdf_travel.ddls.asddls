@@ -1,5 +1,5 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'abapPDF travel preview'
+@EndUserText.label: 'ABAPpdf travel preview'
 @Metadata.allowExtensions: true
 define root view entity ZC_ABAPPDF_TRAVEL
   provider contract transactional_query

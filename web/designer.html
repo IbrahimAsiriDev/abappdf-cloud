@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>abapPDF</title><style>*{box-sizing:border-box}html,body{height:100%;margin:0;background:#f4f6f8;color:#23333f}body{font:13px/1.5 'Segoe UI',Arial,sans-serif;min-width:920px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:#fff;border:1px solid #d7dfe5;border-radius:6px;padding:7px 11px;line-height:1.4}button:hover{background:#edf3f6;border-color:#aabcc9}button:disabled{opacity:.4;cursor:default}button.primary{background:#087f73;color:white;border-color:#087f73;font-weight:600}button.primary:hover{background:#076c63}button.danger{color:#ac3c3c}input,select,textarea{border:1px solid #ccd7df;border-radius:5px;background:white;padding:8px;max-width:100%}input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #80c8bf;outline-offset:2px}input[type=checkbox]{accent-color:#087f73;vertical-align:middle}table{border-collapse:collapse}.hidden,#formStore{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand-mark{display:inline-block;background:#087f73;color:white;font-size:19px;font-weight:700;width:32px;height:32px;text-align:center;line-height:32px;border-radius:8px;margin-right:10px}.brand-logo{display:inline-block;height:32px;width:auto;vertical-align:middle;margin-right:8px}.brand{font-size:17px;letter-spacing:-.4px}.brand b{font-weight:400;color:#81909a}.crumb{color:#7b8b97;margin-left:18px}.nav{width:100%;background:white;border-bottom:1px solid #dde4e9}.nav td{padding:17px 30px}.nav button{margin-left:7px}.library-heading{padding:42px 36px 24px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.7px;color:#738592}h1{font-size:31px;font-weight:600;letter-spacing:-1px;margin:8px 0}h2{margin:0 0 12px;font-size:18px;font-weight:600}.library-heading p{margin:0;color:#74838e;font-size:14px}.filterbar{margin:0 36px;padding:16px 0;display:flex;align-items:center;gap:18px}.filterbar>label:first-child{font-weight:600}.filterbar input[type=text]{width:285px;background:#fff}.count{margin-left:auto;color:#7b8b97}.panel{display:none;background:white;border:1px solid #dce4e9;margin:0 36px 20px;padding:24px;border-radius:10px}.create-fields{display:flex;gap:20px;margin-bottom:20px}.create-fields label{flex:1;color:#667986;font-size:12px}.create-fields input,.create-fields select{display:block;width:100%;margin-top:6px}.listwrap{padding:0 36px}.forms{width:100%;background:#fff;border:1px solid #dce4e9}.forms th{text-align:left;background:#edf2f5;color:#657987;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;padding:14px}.forms td{padding:18px 14px;border-top:1px solid #e9eef1}.forms tr:hover td{background:#f9fcfc}.forms td:nth-child(2)>.link{font-weight:600;font-size:14px}.pkg{background:#eef3f7;color:#617788;font-size:11px;border-radius:4px;padding:4px 8px}.link{color:#087f73;cursor:pointer;text-decoration:none}.muted,.note{color:#7b8b97;font-size:12px}.note{line-height:1.7}.star{border:0;background:none;color:#ccd6dc;font-size:18px;padding:0 3px}.star.on{color:#d5a139}.empty{text-align:center;color:#7a8e9b;padding:54px!important}.foot{width:100%;color:#8a9aa5;font-size:11px}.foot td{padding:26px 36px}.top{width:100%;background:#fff;border-bottom:1px solid #dce4e9}.top td{padding:14px 20px}.top button{margin-left:6px}.top .back{margin:0 20px 0 0;background:none;border:0;color:#6c808e;padding-left:0}#formTitle{font-size:16px;font-weight:600}.save-state{margin-left:12px;font-size:11px;color:#758a97;background:#f0f4f6;border-radius:12px;padding:4px 9px}.save-state.dirty{background:#fff3d9;color:#956f20}#bench{display:none}.tools{display:flex;align-items:center;gap:12px;min-height:53px;background:#fff;border-bottom:1px solid #dce4e9;padding:8px 20px}.tool-group{display:flex;align-items:center;gap:4px;padding-right:12px;border-right:1px solid #e2e8ec}.tools button{font-size:12px;padding:5px 8px;background:transparent;border-color:transparent}.tools button:hover{border-color:#ccd9df;background:#eff6f5}.zoom-tools{margin-left:auto;border:0;padding-right:0}.zoom-tools label{margin-right:12px;font-size:11px;color:#6c808e}#zoomLabel{display:inline-block;min-width:42px;text-align:center;font-size:12px}.work{width:100%;table-layout:fixed}.work td{vertical-align:top}.side{width:214px;background:#fff;border-right:1px solid #dce4e9}.side-scroll{height:calc(100vh - 149px);overflow:auto;padding:18px 15px}.box{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #e6ecef}.box h2{font-size:10px;letter-spacing:1.3px;color:#6c8290;font-weight:700;margin:0 0 12px}.box .note{font-size:11px;margin:-6px 0 12px}.palette{display:flex;flex-wrap:wrap;gap:8px}.pal{width:calc(50% - 4px);height:64px;font-size:11px;padding:6px 3px;text-align:center;background:#f8fafb;border-color:#dfe6eb}.pal>span{display:block;font-size:20px;line-height:25px;color:#3d6575;font-family:Arial}.pal:hover{border-color:#66b3aa;color:#087f73;background:#f0faf8}.box select{width:100%}.font-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:#7b8b97}.font-row input{width:65px;padding:5px}.color-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:10px 0}.hex{width:94px;font-family:Consolas,monospace;font-size:11px;padding:4px 6px}.swatches{border-collapse:separate;border-spacing:2px}.swatch{height:17px;width:17px;padding:0;border:1px solid #cdd6db;border-radius:3px}.swatch.on{outline:2px solid #087f73;outline-offset:0}.layer-box{border:0}.layer-box h2 span{float:right;background:#edf2f5;border-radius:8px;padding:0 5px}.layer{width:100%;text-align:left;font-size:11px;border:0;background:none;margin:2px 0;padding:7px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.layer.on{background:#e7f3f0;color:#087f73}.layer small{float:right;color:#8ca0ab}.stage{background:#edf1f4}.stage-heading{display:flex;justify-content:space-between;align-items:center;height:39px;padding:0 24px;font-size:11px;color:#6d8291}.stage-heading .muted{font-size:9px;letter-spacing:1.2px}#stageViewport{height:calc(100vh - 188px);overflow:auto;padding:18px 26px 42px;background-image:radial-gradient(#c8d3db .65px,transparent .65px);background-size:12px 12px}#sheetWrap{position:relative;margin:0 auto}#paper{position:relative;background:#fff;transform-origin:0 0;box-shadow:0 4px 22px #23333f20;border:0}#sheet{position:relative;margin:0;outline:1px dashed #c4d4dc;background:transparent}#sheet .hint{text-align:center;padding-top:100px;font-size:15px;color:#a1b1bb}.widget{position:absolute;cursor:move;box-sizing:border-box}.widget .body{width:100%;height:100%;overflow:hidden;white-space:pre-wrap}.widget.on{outline:2px solid #087f73;z-index:2}.widget.on:after{content:attr(data-size);position:absolute;top:-22px;left:0;white-space:nowrap;font:10px Arial;background:#087f73;color:#fff;border-radius:3px;padding:3px 5px}.handle{position:absolute;width:8px;height:8px;background:#fff;border:1px solid #087f73;z-index:3}.handle.nw{top:-5px;left:-5px;cursor:nwse-resize}.handle.ne{top:-5px;right:-5px;cursor:nesw-resize}.handle.sw{bottom:-5px;left:-5px;cursor:nesw-resize}.handle.n{left:50%;top:-5px;margin-left:-4px;cursor:n-resize}.handle.s{left:50%;bottom:-5px;margin-left:-4px;cursor:s-resize}.handle.e{right:-5px;top:50%;margin-top:-4px;cursor:e-resize}.handle.w{left:-5px;top:50%;margin-top:-4px;cursor:w-resize}.handle.se{bottom:-5px;right:-5px;cursor:nwse-resize}.inspect{width:268px;background:#fff;border-left:1px solid #dce4e9}.inspector-heading{padding:21px 18px 14px}.inspector-heading h2{font-size:15px;margin:7px 0 0}.tabs{display:flex;margin:0 13px;border-bottom:1px solid #e0e8ed}.tabs button{flex:1;padding:8px 2px;font-size:11px;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;color:#83949f}.tabs button.on{color:#087f73;border-bottom-color:#087f73}#props{padding:4px 18px 20px;max-height:calc(100vh - 326px);overflow:auto}#props label{display:block;font-size:11px;font-weight:600;color:#758995;margin:15px 0 6px}#props input,#props select,#props textarea{width:100%;font-size:12px;padding:8px}#props textarea{height:115px;resize:vertical;font-family:Consolas,monospace}#props .note{font-size:11px}.inspector-foot{padding:14px 18px;color:#9caab3;font-size:10px;border-top:1px solid #edf1f4;line-height:1.7}.statusbar{height:32px;background:#fff;border-top:1px solid #dce4e9;padding:7px 20px;display:flex;gap:30px;font-size:10px;color:#7c8e9b}.statusbar span:last-child{margin-left:auto}#toast{display:none;background:#fff4db;border-bottom:1px solid #e6d1a2;color:#825f25;padding:10px 20px}#toast button{padding:2px 8px;margin-left:14px;background:#fff9eb;border-color:#d9c595;font-size:11px}.drawer{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;background:#18334455;z-index:20}.drawer-card{position:absolute;right:0;top:0;height:100%;width:520px;background:white;box-shadow:-10px 0 40px #142c3420;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;padding:26px;border-bottom:1px solid #e3eaee}.drawer-head h2{margin:5px 0 0}.drawer-head button{align-self:flex-start;border:0}.drawer-body{padding:24px 26px;overflow:auto;flex:1}.setup-grid,.margin-grid{display:flex;gap:12px}.setup-grid>label{width:50%;font-size:12px}.margin-grid>label{width:25%;font-size:11px;color:#6e8491}.setup-grid select,.margin-grid input{display:block;width:100%;margin-top:7px}.field-label{display:block;font-size:12px;font-weight:600;margin:20px 0 7px}.editor-heading{display:flex;align-items:center;justify-content:space-between;margin:22px 0 7px}.editor-heading label{font-weight:600}.editor-heading button{font-size:11px;padding:4px 8px}.code-editor{width:100%;height:175px;resize:vertical;font:12px/1.6 Consolas,monospace;background:#f8fafb}.code-editor.short{height:95px}.drawer-actions{padding:18px 26px;border-top:1px solid #e3eaee;text-align:right}#preview{display:none;position:fixed;top:5%;left:8%;width:84%;height:90%;background:white;z-index:30;box-shadow:0 0 0 2000px #10233288;border-radius:8px;overflow:hidden}#preview .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#183b45;color:#fff}#pdfFrame{height:calc(100% - 62px)}@media(max-width:1150px){.side{width:185px}.inspect{width:230px}.tools{gap:4px;padding:8px 10px}.tool-group{padding-right:5px}.tools button{font-size:11px;padding:5px}.zoom-tools label{margin-right:4px}.side-scroll{padding:15px 10px}.swatch{width:15px;height:15px}.top td{padding:12px}.save-state{display:inline-block;margin:4px}.inspector-heading{padding:18px 14px}.create-fields{flex-wrap:wrap}.create-fields label{min-width:40%}}
+<head><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ABAPpdf Designer</title><style>*{box-sizing:border-box}html,body{height:100%;margin:0;background:#f4f6f8;color:#23333f}body{font:13px/1.5 'Segoe UI',Arial,sans-serif;min-width:920px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:#fff;border:1px solid #d7dfe5;border-radius:6px;padding:7px 11px;line-height:1.4}button:hover{background:#edf3f6;border-color:#aabcc9}button:disabled{opacity:.4;cursor:default}button.primary{background:#087f73;color:white;border-color:#087f73;font-weight:600}button.primary:hover{background:#076c63}button.danger{color:#ac3c3c}input,select,textarea{border:1px solid #ccd7df;border-radius:5px;background:white;padding:8px;max-width:100%}input:focus,select:focus,textarea:focus,button:focus{outline:2px solid #80c8bf;outline-offset:2px}input[type=checkbox]{accent-color:#087f73;vertical-align:middle}table{border-collapse:collapse}.hidden,#formStore{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.brand-mark{display:inline-block;background:#087f73;color:white;font-size:19px;font-weight:700;width:32px;height:32px;text-align:center;line-height:32px;border-radius:8px;margin-right:10px}.brand-logo{display:inline-block;height:32px;width:auto;vertical-align:middle;margin-right:8px}.brand{font-size:17px;letter-spacing:-.4px}.brand b{font-weight:400;color:#81909a}.crumb{color:#7b8b97;margin-left:18px}.nav{width:100%;background:white;border-bottom:1px solid #dde4e9}.nav td{padding:17px 30px}.nav button{margin-left:7px}.library-heading{padding:42px 36px 24px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:1.7px;color:#738592}h1{font-size:31px;font-weight:600;letter-spacing:-1px;margin:8px 0}h2{margin:0 0 12px;font-size:18px;font-weight:600}.library-heading p{margin:0;color:#74838e;font-size:14px}.filterbar{margin:0 36px;padding:16px 0;display:flex;align-items:center;gap:18px}.filterbar>label:first-child{font-weight:600}.filterbar input[type=text]{width:285px;background:#fff}.count{margin-left:auto;color:#7b8b97}.panel{display:none;background:white;border:1px solid #dce4e9;margin:0 36px 20px;padding:24px;border-radius:10px}.create-fields{display:flex;gap:20px;margin-bottom:20px}.create-fields label{flex:1;color:#667986;font-size:12px}.create-fields input,.create-fields select{display:block;width:100%;margin-top:6px}.listwrap{padding:0 36px}.forms{width:100%;background:#fff;border:1px solid #dce4e9}.forms th{text-align:left;background:#edf2f5;color:#657987;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;padding:14px}.forms td{padding:18px 14px;border-top:1px solid #e9eef1}.forms tr:hover td{background:#f9fcfc}.forms td:nth-child(2)>.link{font-weight:600;font-size:14px}.pkg{background:#eef3f7;color:#617788;font-size:11px;border-radius:4px;padding:4px 8px}.link{color:#087f73;cursor:pointer;text-decoration:none}.muted,.note{color:#7b8b97;font-size:12px}.note{line-height:1.7}.star{border:0;background:none;color:#ccd6dc;font-size:18px;padding:0 3px}.star.on{color:#d5a139}.empty{text-align:center;color:#7a8e9b;padding:54px!important}.foot{width:100%;color:#8a9aa5;font-size:11px}.foot td{padding:26px 36px}.top{width:100%;background:#fff;border-bottom:1px solid #dce4e9}.top td{padding:14px 20px}.top button{margin-left:6px}.top .back{margin:0 20px 0 0;background:none;border:0;color:#6c808e;padding-left:0}#formTitle{font-size:16px;font-weight:600}.save-state{margin-left:12px;font-size:11px;color:#758a97;background:#f0f4f6;border-radius:12px;padding:4px 9px}.save-state.dirty{background:#fff3d9;color:#956f20}#bench{display:none}.tools{display:flex;align-items:center;gap:12px;min-height:53px;background:#fff;border-bottom:1px solid #dce4e9;padding:8px 20px}.tool-group{display:flex;align-items:center;gap:4px;padding-right:12px;border-right:1px solid #e2e8ec}.tools button{font-size:12px;padding:5px 8px;background:transparent;border-color:transparent}.tools button:hover{border-color:#ccd9df;background:#eff6f5}.zoom-tools{margin-left:auto;border:0;padding-right:0}.zoom-tools label{margin-right:12px;font-size:11px;color:#6c808e}#zoomLabel{display:inline-block;min-width:42px;text-align:center;font-size:12px}.work{width:100%;table-layout:fixed}.work td{vertical-align:top}.side{width:214px;background:#fff;border-right:1px solid #dce4e9}.side-scroll{height:calc(100vh - 149px);overflow:auto;padding:18px 15px}.box{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #e6ecef}.box h2{font-size:10px;letter-spacing:1.3px;color:#6c8290;font-weight:700;margin:0 0 12px}.box .note{font-size:11px;margin:-6px 0 12px}.palette{display:flex;flex-wrap:wrap;gap:8px}.pal{width:calc(50% - 4px);height:64px;font-size:11px;padding:6px 3px;text-align:center;background:#f8fafb;border-color:#dfe6eb}.pal>span{display:block;font-size:20px;line-height:25px;color:#3d6575;font-family:Arial}.pal:hover{border-color:#66b3aa;color:#087f73;background:#f0faf8}.box select{width:100%}.font-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:#7b8b97}.font-row input{width:65px;padding:5px}.color-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:10px 0}.hex{width:94px;font-family:Consolas,monospace;font-size:11px;padding:4px 6px}.swatches{border-collapse:separate;border-spacing:2px}.swatch{height:17px;width:17px;padding:0;border:1px solid #cdd6db;border-radius:3px}.swatch.on{outline:2px solid #087f73;outline-offset:0}.layer-box{border:0}.layer-box h2 span{float:right;background:#edf2f5;border-radius:8px;padding:0 5px}.layer{width:100%;text-align:left;font-size:11px;border:0;background:none;margin:2px 0;padding:7px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.layer.on{background:#e7f3f0;color:#087f73}.layer small{float:right;color:#8ca0ab}.stage{background:#edf1f4}.stage-heading{display:flex;justify-content:space-between;align-items:center;height:39px;padding:0 24px;font-size:11px;color:#6d8291}.stage-heading .muted{font-size:9px;letter-spacing:1.2px}#stageViewport{height:calc(100vh - 188px);overflow:auto;padding:18px 26px 42px;background-image:radial-gradient(#c8d3db .65px,transparent .65px);background-size:12px 12px}#sheetWrap{position:relative;margin:0 auto}#paper{position:relative;background:#fff;transform-origin:0 0;box-shadow:0 4px 22px #23333f20;border:0}#sheet{position:relative;margin:0;outline:1px dashed #c4d4dc;background:transparent}#sheet .hint{text-align:center;padding-top:100px;font-size:15px;color:#a1b1bb}.widget{position:absolute;cursor:move;box-sizing:border-box}.widget .body{width:100%;height:100%;overflow:hidden;white-space:pre-wrap}.widget.on{outline:2px solid #087f73;z-index:2}.widget.on:after{content:attr(data-size);position:absolute;top:-22px;left:0;white-space:nowrap;font:10px Arial;background:#087f73;color:#fff;border-radius:3px;padding:3px 5px}.handle{position:absolute;width:8px;height:8px;background:#fff;border:1px solid #087f73;z-index:3}.handle.nw{top:-5px;left:-5px;cursor:nwse-resize}.handle.ne{top:-5px;right:-5px;cursor:nesw-resize}.handle.sw{bottom:-5px;left:-5px;cursor:nesw-resize}.handle.n{left:50%;top:-5px;margin-left:-4px;cursor:n-resize}.handle.s{left:50%;bottom:-5px;margin-left:-4px;cursor:s-resize}.handle.e{right:-5px;top:50%;margin-top:-4px;cursor:e-resize}.handle.w{left:-5px;top:50%;margin-top:-4px;cursor:w-resize}.handle.se{bottom:-5px;right:-5px;cursor:nwse-resize}.inspect{width:268px;background:#fff;border-left:1px solid #dce4e9}.inspector-heading{padding:21px 18px 14px}.inspector-heading h2{font-size:15px;margin:7px 0 0}.tabs{display:flex;margin:0 13px;border-bottom:1px solid #e0e8ed}.tabs button{flex:1;padding:8px 2px;font-size:11px;border:0;border-bottom:2px solid transparent;background:none;border-radius:0;color:#83949f}.tabs button.on{color:#087f73;border-bottom-color:#087f73}#props{padding:4px 18px 20px;max-height:calc(100vh - 326px);overflow:auto}#props label{display:block;font-size:11px;font-weight:600;color:#758995;margin:15px 0 6px}#props input,#props select,#props textarea{width:100%;font-size:12px;padding:8px}#props textarea{height:115px;resize:vertical;font-family:Consolas,monospace}#props .note{font-size:11px}.inspector-foot{padding:14px 18px;color:#9caab3;font-size:10px;border-top:1px solid #edf1f4;line-height:1.7}.statusbar{height:32px;background:#fff;border-top:1px solid #dce4e9;padding:7px 20px;display:flex;gap:30px;font-size:10px;color:#7c8e9b}.statusbar span:last-child{margin-left:auto}#toast{display:none;background:#fff4db;border-bottom:1px solid #e6d1a2;color:#825f25;padding:10px 20px}#toast button{padding:2px 8px;margin-left:14px;background:#fff9eb;border-color:#d9c595;font-size:11px}.drawer{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;background:#18334455;z-index:20}.drawer-card{position:absolute;right:0;top:0;height:100%;width:520px;background:white;box-shadow:-10px 0 40px #142c3420;display:flex;flex-direction:column}.drawer-head{display:flex;justify-content:space-between;padding:26px;border-bottom:1px solid #e3eaee}.drawer-head h2{margin:5px 0 0}.drawer-head button{align-self:flex-start;border:0}.drawer-body{padding:24px 26px;overflow:auto;flex:1}.setup-grid,.margin-grid{display:flex;gap:12px}.setup-grid>label{width:50%;font-size:12px}.margin-grid>label{width:25%;font-size:11px;color:#6e8491}.setup-grid select,.margin-grid input{display:block;width:100%;margin-top:7px}.field-label{display:block;font-size:12px;font-weight:600;margin:20px 0 7px}.editor-heading{display:flex;align-items:center;justify-content:space-between;margin:22px 0 7px}.editor-heading label{font-weight:600}.editor-heading button{font-size:11px;padding:4px 8px}.code-editor{width:100%;height:175px;resize:vertical;font:12px/1.6 Consolas,monospace;background:#f8fafb}.code-editor.short{height:95px}.drawer-actions{padding:18px 26px;border-top:1px solid #e3eaee;text-align:right}.widget.on,.widget.multi{z-index:auto!important}.sel-frame{position:absolute;box-sizing:border-box;border:2px solid #087f73;pointer-events:none;z-index:4}#previewShade{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:29;background:transparent}html.preview-open,html.preview-open body{overflow:hidden!important}#preview{display:none;position:fixed;top:5%;left:8%;width:84%;height:90%;background:white;z-index:30;box-shadow:0 0 0 2000px #10233288;border-radius:8px;overflow:hidden}#preview .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#183b45;color:#fff}#pdfFrame{height:calc(100% - 62px)}@media(max-width:1150px){.side{width:185px}.inspect{width:230px}.tools{gap:4px;padding:8px 10px}.tool-group{padding-right:5px}.tools button{font-size:11px;padding:5px}.zoom-tools label{margin-right:4px}.side-scroll{padding:15px 10px}.swatch{width:15px;height:15px}.top td{padding:12px}.save-state{display:inline-block;margin:4px}.inspector-heading{padding:18px 14px}.create-fields{flex-wrap:wrap}.create-fields label{min-width:40%}}
 
 @media(max-width:900px){body{min-width:0}.nav td{padding:14px}.crumb{display:none}.library-heading{padding:28px 18px 18px}h1{font-size:26px}.filterbar{margin:0 18px;flex-wrap:wrap;gap:10px}.filterbar input[type=text]{width:100%}.listwrap{padding:0 18px;overflow:auto}.forms{min-width:660px}.panel{margin:0 18px 18px}.create-fields{display:block}.create-fields label{display:block;margin-bottom:12px}.top,.top tbody,.top tr,.top td{display:block}.top td{padding:10px 14px}.top td:last-child{text-align:left}.top .back{margin-right:8px}.top button{margin-left:0}.tools{flex-wrap:wrap;gap:6px;padding:8px 10px}.zoom-tools{margin-left:0}.work,.work tbody{display:block}.work tr{display:flex;flex-wrap:wrap}.work td.stage{order:1;width:100%;display:block}.work td.side{order:2;width:45%;display:block}.work td.inspect{order:3;width:55%;display:block}.side-scroll{height:auto;max-height:740px}.stage-heading{padding:0 16px}#stageViewport{height:65vh;min-height:420px;padding:18px 20px 30px}.inspector-heading{padding:18px 12px}#props{max-height:none;padding:4px 12px 20px}.inspector-foot{padding:12px}.statusbar{height:auto;flex-wrap:wrap;padding:9px 12px;gap:8px}.statusbar span:last-child{margin-left:0}.drawer-card{width:min(100%,520px)}.foot td{padding:20px 18px}.save-state{display:inline-block}.nav button{font-size:11px;padding:6px}.brand{font-size:14px}.brand-mark{width:26px;height:26px;line-height:26px;margin-right:5px}}
 
@@ -56,11 +56,11 @@ input:focus,select:focus,textarea:focus,button:focus{outline-color:#83a9cb}input
   <div id="settingsBox" class="panel"><h2>PDF connection</h2><label><input type="checkbox" id="chunkTransfer"> Use compatibility save transfer (slower)</label><div id="settingsText"></div></div>
   <div id="helpBox" class="panel"><h2>A few useful shortcuts</h2><p>Drag objects onto the page. Use the corner handles to resize. Ctrl+Z / Ctrl+Y undo and redo, Ctrl+D duplicates, arrow keys move objects, and Delete removes a selected object. Hold Shift for a larger move.</p><p>The dashed area is the printable area. Save creates a new stored version. Data &amp; page lets you edit sample JSON, headers, and footers. Designer objects are printed content; buttons and signatures are not interactive PDF fields.</p></div>
   <div class="listwrap"><table class="forms"><thead><tr><th width="42"><span class="muted">Fav.</span></th><th>Name</th><th>Package</th><th>Data structure</th><th>Version</th><th>Last changed</th><th>Actions</th></tr></thead><tbody id="formBody"></tbody></table></div>
-  <table class="foot"><tr><td>PDF form designer</td><td class="footer-brand">abapPDF</td><td align="right" id="jsState">Starting designer…</td></tr></table><div id="formStore"></div>
+  <table class="foot"><tr><td>PDF form designer</td><td class="footer-brand">ABAPpdf</td><td align="right" id="jsState">Starting designer…</td></tr></table><div id="formStore"></div>
 </div>
 <div id="bench">
   <table class="top"><tr><td class="title-cell"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAABICAYAAACZWEvpAAAz10lEQVR42u29eZxdVZU2/Ky19zn33qqE0YCodDu2b1fafm3yqq9AUsEGpRkioLcghAQVBSEMkgQE2+5T125HIIgMCoookIG6oAzBxgFJERSHRls/Uy36dreKtiFgyFDDPWfvvdb3xznn1q0khICCQ9/1+xUhqap7zz17r73Wep5nrQN0rWtd61rXuta1rnWta13rWte61rWude0ZGz3Xb1iv183GjX1P632H1w4GEGl3ubrWtWdiqr+1oydJwt0b2bVuxNt9ryOA9NhTzz6EQW9RlQoASBAiYhVRAAJG4VcMAMzW8H+n8J/+0uev2dDpfI1GQ7rL17Wu4z1FetlsNsO8RefNMYyvgKgCKIgYqtq+DFUBQJMXRYCxEVrjo9+Z9fL9Xv9vP9/2QrjsxXesuGpdf3+/HR4e9t0l7Nofoz3DtE3p6Xxt7OsjQElVByu1noqKQEXhsqzlsizzzrngMhecc8FnmffOBe9cCD7LWuOeiGd9+xeb9g3BEwzW/N1J737D8PCw7+9PbHcJu/an7njUn5QbnfTpfA03Gh4gFWMuHWtNnCGCi0Wx1kZRlQhWNRgQLBFZoPiTYKGwAFkCXMTETthJkGlxbO88esEZc4eHG13n69r/nFTziKVf7t00LdVoa0sBYJxbDADRtL0U+DWirXsrALixJwgHHAAAmPZYi4evGRjtfJ3jTn3P6SC9OoRAUAUTWFQVICIqQyuxiLQsyZ9Do9ir/ykxV8E8Ch+OvnPlNff39yd2eLjRTTu79qfkeDkoMuv0a6Pevfa+kMAnSAj7KVRJUQIcBlAiIimKNQW0KNeIAFJRJbZRC6F1Lk376VfzKAi8+dRz3wLFkGjQAvUkKAAiEKDExFBNxZk/r8bGppL+TCQwkSFmHvXi5t294tq1Xefr2p+U4yVJwiMjM2nDi7JbK3vse5xPx4ECBGm7JhSAFi/Y+ZL5v6vmwElU2xPp+Lb7H7j0xP5Dz13517Vs84avfuqsjccuOm8+EVZo8AIVygMe5S9AxETIahH/WXDGppL9l6pEquTYcETEowjZUXes+NS6rvN17U+ixqsPDZlGoyG/PlBOiHv3Oi4b35RKSIOIFxEnIi6IuqASREMQDV4kONH8+0HEBwkhqIQAVedbE6IiNQBgg7nZ9H2bR55zReWuG69YJaqnGWsNMQuBtPRfKiLo2FiHNxOBDLFI8ID0konufvOCd8/u1nxd+5NwvI3rZxAAMNHfIg9FTABT7g9EAJPmfy9CVIleEhQMBRfvwQARMbOW6anhzdG0veeMRfs2+09Nqmtu/MQNKvQuE8UWgKiIKhSqClVotabi46h4DwQClJlJRJyo9KqJ7jrqlDMPHh5u+C7J3rU/ascD1uZRhygigImoyB51akKpUvBxZYzSskbbLq8ltFETKIfxMbGVacdiv1fe2N/fb++48eOfCSJLbVyxAAdM1pAYD1kcRLeAdCKKK4aILbMx1kYxE7MxZk/L5v6j57/7TY1GQ7rO17U/Ysdr13BFPOMCK6HJCq5DQVk6FdoISee/aTtLzP+dmY3hkE6Mm6i3rrPO+KwCdOfnrljugvxjVK1GIBKFemKuUOAX3PnZS7Yp9O0Swn0i4bvB+e965/41BP+Qy9LvEPSHhnnpvJMWv6DRaCh+D1rUrnVtd2w36yHJKbnCkdrRTXU7B93RAdERCRUAE0/9DdbIp6OZrU5b2L90ZYrLTn7XXZ//+D/NW3TetLjac2E2MdYiImPYvr//1FNPvOvzn/wCgC/sDijUlZV17Y/c8bgd3nKmoEAqobmTERVupdCpuWXBKkwin6rKAEg0mPxVxIPI+tbouIlr75y9ZMWWdcsXLLvzxiveO2/Re/aNKtXTsnQis1E8b48w7cF5C89eCdLHVYRVmYhEiUhJWWAAIrM1tPQbjUbj0a7zde2P2vEIqtrpdG0H06Jym8zqiBSd3qdERbCUorEn/w9DfyQiFMV71FQFCkQQQXXP/ZYeev7Ne3o8eu6dly9517xF573QRpUjvUtTa6NXszGvVlWQ6fDs0stLR6/Kb45dcPY5jUZj1TNyviTh+sjMnaapzaG67G6LUr0+ZJ7O2/b1rddGY1Db6cXTN6rXh/jJX3s370OScH3mTEJz99+42bde8cdzyFGSJDus75PfH6V6fYDLdrb99hvRZrMpAJ5xq9oua6D+JLHDjYafvWzVZ+Nqz9tda8zlzqodm367zV+mmrlvhsJFbe6DTFB+PDJ4xdc+OrBl9vmr32Jj+4bgnSqUC8pPCFShkF1+/xWn/vtxC5f8hXL4fgiuCqUAUs2JPtousGrBPECZOVKFY8hf3X7T1T/5Y4t8SaI8MtKkZnMg/K433G+zWXbH+pPEDgOCP5FMoxT4/55SzY5V0wKxJABKO6wiUf4zbCybqMYQgU/HoKRQ9WJtzwwXwqcPvWjNGes+csxtAG7bVcRo3jTwk2MWnvMNa6MjvPOBiSIUhPwkQkrtPUVEEJUsiipxlmZvBnDJ2rXgvFB9ShiJANL+937xxcT8whDGVYWIRBUWiEzVkOrIvR85YVNx6DzpJu4/9YZq2Ld6CIEsrAWLEOCBAChPnhpqSAgsrDZTq7+JJDzSaNCW9vVomUbsxqY/9YYqzZg+Sw2TSiCVQKJBOKqwTmSbH/jEyT/cnc8/5/yhV8HygRp8UGYicSqBma2yKpEBoCoCACGK1SI8AUS/HP7YW35ZKpLq9SGzGwfHs34Q7Oz95r3jHdOpVX0ZYgpZBjB7FlEZ/9XD/759x0uz2QzHzD/9eaD4NSD5MyKkTPTriVbru19pXr/pmX6G3XI8biMr7WgGTMkoqb39FRDmmFTCBp+NLyfVfcHmfIJaQNj7NLCp1inb9vo5S1b/vzxmqhS1H4gYbM148OmNzeUDt+S5LP2YiI9QiJa9tDsqZCb/n8AEIlXWXgDAXADDux9t7h1dfZutTDuIxebMJQESArhSRTa++WoAZ9eHmqY5gLCzNA2NhuD51edbsV9jG+XtTsT57bYFQNW518vU3XvJVB+dvWzo20r8+QcuodtBHa/5pFHmPjvcOMzL/r0L4mrvZ0I6DmIDJQLDgsnAGWx7/dIbX/7gZYs2Ik8adMeDrsnNJoKyNCq1PY93E9tAzABbsFVwztyCtMDMVGEIEAFU3LY5y5o/Icbd4v1nmssHHkkS5UaDZJeA+XMbvbjZbAbXqvXHkblLnPMMMNQwVDZPf8ErXwEMP44k4QRAozGox5y8+O+J6FwyNIM5gorCRBGM9+cAuKq/PzHPRC21exGPWLdHS6b20RVOR4AKlGNrvJd33/+xgTsBYM4Fq/aOKr1n+HTMEcEGP+HZmhexiV7UjkPFW1COvcDUKkfNXXKjXbt80QoGZSUyI6LKzFCCkpIQKSlgpma7CiYiAsvuL8qQaTYprJ247XXWxgdJOupBSiptcFbdxDYG6ISDL7j94ubAcdvKCLHzV6xCtNUS72NVFSr0pyWVqZrjvAouNaoggIntATaKj1PguP4Lbv0XhHTRcGPB40/mLAAwjLUCACTyDslaqt45JTEFcQPxLsQ9vdOz1sTRAG7oH1xrhoEn3SxEkgY/EURSDyFTnnEKYPKooTyHyO83E/N0tjSLOJ4FpbNnL1v9vkaDrt3NyPccAxsBqgzRImvJsYtgo0gBoD4yQo1mMxw9/9HPRJXaaS5LId65kG82R8zxbzuKZLd4PIHylOimneWhtv9U1WCjmvXZ+L33XzJw55HnfKnSnySWKP7nkLU2E9ioqhLDqATxruW9n/DeT3iXTXifTXjvxr134y0NIgLztmJZIzKWQByRMQwiNjYyURxHbKwtdwtRB0GvT/O+1ItPEdw7TBSDuGA/CuUNsRpRLzbuOSBCekweadY+KXgi3hGgTCBmEINgQGpyXKlwQRBBhYubygqBqhefjXvJxp2tVP8uEH+5/7wb9sLgIO1sdEa9PmTQaMihS4dmgezrQtZSJYmKsJ8rjQisKoDKwjwBWLvrA0lBRGqIiInUENRQLoQv/58JYkDBgMQQKamKBJeGkG5zUL9PXOn91OylqwabzYHwdEGmZ9t8sXu53C8EMJOMt/Jum2azGY6ef9ZRUaVymstaaaHaMgAMEfUaYyIVRM+646nsuOCd0EY7yRWQSgCZyvsBYPqGUQ8Awx97yy9DkKtN3MMEhELBQgQYouILZAhkQDCAWoVwiV0yei9VktdG1r42stEsoug1AfLGzGXLvPf3EhEZYwygoTOHoZJEXPvUtV1zYCD0n/fFvRQ4PmQtKGCm5kLF51SBiLzjqTawBYsCORo8GYiLHI2Y2DARF1/EufKctJAnGAA2a21NK717HOSjagONhtSbzR3Wa2NfLusj1fk2qhgwQhnpJu+FmpC2hMnMPuzClTNzZY/yLiq9Hc+touFEhVQlrz3z/hEEVYQiZ2aALCgEn465qNKbHLJ0xbF/aM5nYaYEjBwhII2iWCejvr4TqkogLmk0BhtR+XFw7v8j0k05wjlTn9k17F5FKsCOWGaZMoEIpORN3BM5N37HA8tP/lY7xchPaXbYazmNbXknUzRD4KTQcRYlXIe76GRALR3njs998BEAj+zk0r4K4LI3Lzh7tkA+zsYeFLzzIC64Rtk9UCJZa4YbCBq5o6Ko9jyXjXkimE4GkvLc0AQ3rsy2v//iW/9Xo/HWHz81Ylp8Jio2LxFEwiiCjKJMmJkqxlb3VvUQ8Xk8zG9C5FpjwooFh7936B+bAwNbtks5abhxmP/rpTf2qoSBEFpAR9qt7Y4RAJBg457IZxNvA3DBWqx9UsBpav1c3AMtjgUmVs1XholgbGwBRfATAVSoI5RYISrBqSH+SF8y9OXmYN11ntG/Vy6BqGDGFGXI62Sg6/W6mQBeKRJIoaygYKyNfPAf6nX7N5orGy5JEvoXAM80jd49cIVYqeMMJdoeUCEFwEFciop9HwDq66uXUhftTxIz3Dhy06FLV37UVmrLQyvznVKyfC+VIN6kKkaLd5p1+unRLMwC8BAA4IknDqD8tIfsNzKizRVXrTtywTmHVUjuYRu93ns3oUDEzGZ3wJW5WCvDgIr6RarRlBxbQQDJZK8EkTdxLXLpxHwAyVrMZWBHx2uhBStGiQsHyA8ob+PeyGfpP7Wy9FNsK3ZajEDeVFLv5xLjGoLdWzXkmnKANHhlY/fNgusD8GB9oMnNotLqT+4zw43D/F6I3sTV6oHBjQciYipOxsLPy0VjCS2ISL0/ue8fhhuHtXZA5OoAmoBqnrZPrgPERFXjs/S7QuF01UCsFSEIB5++BODTja29KbiWgIsuTJCRkIqx1b59xv3rQTRcryfxxj5IOwOZC8wFpNTWrl0LbnNkSUL1kRHauLGPhuc+LXqC6vU6b9zYR3PnQhqNhiZJQjmyPcIARIwXhs2xiSLVhCg57yhJEv7+I4/0IEWtbCclqA3BOwKu7+uDrydJ1Gg03HNCoEMnT++pByLlhWllWuRbo5984JKTR+pDQ6YxQCGPBoM63EBAAvZb7ac4HTvb2PglEjIBiItVKmLb1MSOioTnoeuucw/tKmL1J/aeFY2txy84Z0CM/IAUexQQy1On0kXEOnTJqr8wzHODaymRmpKQp+0+sUI5uBQSwvx6MvTBZuMw96SQMgnlTRoo8V4FGMQY/86VC7du92tDc5asOsBWez7uszFHgNU8nxM2lrIgz3uSAwMAvZ2JEPKYNGV9VNsQGAdxIar0/Lkbf/xwAHfXh4a4OdBxYjfb601TYUdSEIOItnzz0lP+bbvL+D6AL8xZess9Jq6+KfjUE2AKrxdiy+Sy2QCGm81Gth0qhOEiwjQajTAlAjca2uz4uYJP2yVpXXJuJe82PNwmxnXKawvZXHY8GduVgJ5qlYrsZduxC85qx2cmJoW6icz/pvh+9tzweCVnRrTzkoCM8dn4JmL7QahSc3BQARQfopHflJlD3BwYmJhzwS0fZFO5PvhM2xlVp1NPzQkYAOa9Y8kCQ/RWl6UZqTITjwP05Ttu+sRKQGl4mPysWadHX1xx5S+PPWXx9cZGF6CdSzxFmom5PIyGEGiBiXoqPt3mJu8LASCTX6eUGTAHnwYb116xoeWPKDawmbKB24cHS8cHLG6fQkRsf3KfLd7Hp1sfi9zYE57I/Eqlo9Mj9yIW74mFH93ZgXHwslUvU9HDfTqeswftIo2KBFehlOcrzCzExpDL3gFgzZMpUxSkpUpp8mhQCDRKEuW1WMtzMVeAQXx70+uie648KoXSZQDeBChBCDoJ+pFCXgYAR7/t/KMM9BXinQcAayPrXOt7zRWfWjdv4Tl/A+KjIf5vAOwPkFfSnzPZbwbVf2ne9IlfdHKNT+Z09XrdtCozjgDzEaTaB8U0hY5D+acw+Ibbk76gG91mVKhDU0wAYMZ0S+vYBe/+v7ZSfYPPsj1UNe8MzeuqqFoxS4855azHjbGRn0i/dvfQtT8Akp1mPL8Tx8uP6e0K7XakUokqPTadGL3sgeUDG+qvHTLNxqAADZ19/orXsmQ/Gb7i7VuaA3VJkoTX/HrzTb3T/Hkmil8VfBbKWoo6z9mimKWS2xM9pFKtHKfeFXyYwtpo0byFi2feeRP9fb1eN8AT8tBDSmzPuUtCWGaYSctTbhfgynDjsNCf3GfD1l+fGHwKELhwuGDjmvE+vRVKrzS28qoQXICC2ZAwG4PMnwbg7p1tYLaxkg8d0Rx5kcQAiEeHG4d5TEL6HgDmLF35VhVb6gDykGkthcz/9xZ263PEbUA6DwxWvDWq9FR9OuZAalVJmS2r9z8D8/0mik8NrdTDiFGF8dm4EuHIw5be+ufNy9768ykcYb2MetKZzRSHYu6OjQYJkgTDjcOkOAAcAHJwj2iaCRtmVZJ8bo4W1A6qBd1xTq2398hsYjzffHEF3rl7jl109n8Q81nMhjQAUhz0zAwmWqTeb5m38Jyrs8fwgXvuoXR7aqV0umNPWXxEyvwRw3wQM0OCQKEwRADxGwEsxubsRxTbb4oE2Q5cNF+9+eaxY08+84RKXL0guCwUPFl+ChEia+N/UBVUKjW4LLsQwA/6+8HDw3jajrd7dELZkaDtnD9XogDCHBmfjj8ipnYlkoSb69drkgxSPRmKYaI71dZOA6D1oSaPzJxJD113hoOhfyA2xfg/ehJnVwhCIQOTsTRrBQ3SEu+d9y5L04mgou859rRz95+U9JAall+oyih1gDO74u4AAGOPzrVx5ZUiWSjvieY5Bmmgy4n4dmNrBW4LAGTEt1SJDj/4gttf0GwOBOyk/0/bOAWVhwmp84CE1x9y3s0nHLpkRf2QpatOOOT8FYtmv2fFCoBPDL4lRDD5rVa1cQ8T0fIfXrZorD40VMJxNNyYG/qSoRgqpwbvysYtAAhsKwqm+1W5oSEoKM93VZVUxZuop+bVzS8dePtUcxL4amslSoVtHkVHZrZHN/ZjLieJEglNYxPlRToJA5JzoKpgxWix2balE+Pe+WwiBO9a46OOGW+yxi4O3qnPWqn3riUhtEIImTjvXJY5FdkziuP3xfvha7mKhDSPNB1Od/KZF7IxX2HmgyR47zPnvHdOg08l+DT4LPVZ6gybv2JjTi8Sqsn9l6cZrMSjaauVaslYTm4hDc61vHOjWdpKwTT2rNMJJGVzQYc4WgEIibFVAuOfvnnJcdvqM2dSfeZMajQasmFM3xXXpu8visVHLP1yb3P9em3W86h3/8fm3xWy1rdsVDNaUACKKUBAm2mZRFPJKGBAsEwUqQgBqML55wFAKWD1IEdEXpV2SoPszMcV9DY2FgTkQ86gwmyta41t4Ok/+o4Y+y/epQpVzhdCSEW8iSrTjWQn7LCBAcQ+I4VQZ6sUAca7cSUy77CV2m3GVoesqdwWV3o+byq1k1VFwHmSpipCJrLp6JbV+/+CP54kCTcH8mhXHxpigHSfMZljo+pfSsgzB8rl7KQaCEpfWnfZwH+Jd9/nKOb2RgKRegdAT0oS5eHG3LCTA0N26LUsUg+AFM2BMDm68TDfaJAQ09s5iknQlhwUpxcpSH9WYFWGivUjgiUmW3CenskEY2zF2qhqbVQ1xsQgJSKyRBCXTqTG2kPB0W31ehInCdDf32+bzWY4ZsHid9pK5aMqwasET0SGCGQMR8ZGFbZRhdlUwPm4EJEQcqfTkk0te9mUVGo2shVM2TsKFQEbU7XGTrNRVGHkUfxZrfGUcjRdp/5jMLYSZenoD3ja829IEuXG+kEFgEMvWrM3hdH3h9Y2H1d7X9JKnzgXjcaH6zNnmpGZMwEikSWr3s+qX4NOgswl+lf23JbdtJKzYV6hrmhu17hSjV3W+rlWw38BoP32GynOBN5LVHrNU6HWqtQkCv3Lhp6vGo712YSqqikEaWKiitEw8cXhRsP3JUMP7TsqIzaKZ4aQhUJuQioOon4hgKuHB+eGopwFAGQ2VnJOqV2vlYgtQcUFFS85zaAkeWgmppwKKFBE1iB3rVt+8vw8o0u4XW6VIIjIaWQNiFUAsCqUyVqfTjwWx9V7ASXlW24iYw6Cb8PFJkgrsK38769uWX0IMH/d9uqStgK9o62ruPToiKU39mbTqhSPtjSbqJJUw95C+m5D5iyfjQfKD8cCkhMjwRHIP1C8cmgD2Z3rQ2yiKKYsbW0QkfVERMz0KhvFM1yWloRV7NNWGldqcybosQsbjWv+GYAet3DxXwTVq7xzgXINLCsgNopslqUTEuTfQNimggON4b/Mj1WRKbK9gpGs1+tRC/Kwy9Jvq+pflf4hIgAoOO++B9VtSqhokF/kPN6IPmsRr+wIwnanIIhATO8bbhzmR2Y2qT5zJqHREPajF9u45/miQcS3hMkse8PFd+zfrNeluX691utD5oHl8+8V1/qKrdSMqgRM4Zy0HIdbzHzh3rjSY42NeoyNImOjWFU2sKHT1lx33XiSJFREPILT/2OMiVW1mFXxJKDKYK46EfFvMXFtD6j4smpXVSM+gwKrAWCkMZAx4Q62FZAWmwdqgk/FmOj/zL5w6DUg0k6SWDwTpiyuTm3i4JyiZ6KiLZ9KWgZExOKdqNIR/Rc01/Sfc9OLGo2G5OmsUrM5EA69eGgGQEeKaym04O6IgomrIOK77/3ICb8BCGz0dp+OTxCRpTyEgIiFTAwyWNSp2umMeJ2LTQQTQqqk/JqW2ofDqBuZUPvjUHEjCh2Jour7yodgELUnNAaOKhxc+qNqa/O3imStyIjLThJVBQkza3BusFqJZ9698pOHr1lxzd+Kr/S5LP0A5RIiUaiCKHJZKqp63jHzlzwPgAbRc20UVwANUGVRFWusCd7dodb+77tWXHPwXTdf86Ztv5rx1yr6ZlX5JbNhncJh5mK4bZi2510rr/1cNL7hEBAezw8gEmZDILR4Ws/RX1p17eF33njV7LtXX3trqXJ51hyPKU/UJ+ttCiaqWp+17rv/kpO+VK8PGTSB5kBdDlu26mXM5uyQpYGIrCKEqFbbx7uJpSDS/o73tDb+B/FetoPrOz3bA4BE5rNZ1nqHz7JFQfxC5/zxE6Nb//qOz19z7yR6Wm4VWdjOHHiSL9oBVBnMUyxVPVkldNZIYuIKS3A/Gd+25cGydmPLXwjpRF6rtzcwBRtVGUHetv0GZis6Ka8rhQL539nGJqr0RlHcE5moN7JRb2Rs1RYERvEbwioutlHtaK1Uvnz4e4f2zDnNh/IsJQ1vtZXaXkriy/YFVWUJAWDcmP/stXb4o/N/BqVvGFMjzcXoUIWR0AIp3vKaxZ/ftzlQCB3qO9cut6keliqzeSHDHmjYvMhE9kA2NC24lgcrbTfxUdhEBGDwnivPS59EEy3GGCMhXHj7jZ9oNK+/fFOSJJwkCa9Ztfzxu26+JhEJg9ZGplCak6pIHFeeZ0x2aL1eN0o6ICFoHp00WBsZ5/0377jxquPu/twnflq+3vBwI9y54uo7wXo0gPE2az4p+NdqtSffizNm1FQ6sryyDGyNVZIk4aLWpme9xssR9Uk6gRikEoTY/P12P6iBTWKiSo0QpGDE2actYbbvesP7hl443BgMzb486n39YwPfEeduiSrTTKf8ts2hFQHj7s9c9tAXr7/shjUrr7nprhuvunnNzVfdfk/zhsfK9KteT+Lh4YY/ev5ZRxlj/1aCT5kZqjuPeEmiDCKds2Tl35Axrw0+FagaFNHAmBhgu/Kh685wwCAA4L4P178nEn7AJjKKUO6gfAOD3nzwBbdPbw4MhCkNtKpTUwSFMscQ5x/MJiY+5VoTn/bZ+KddNv4Z71r35Zwbc3n6EIOy1rZWVO3ty7xclKOPJaOpC1VDXtMVfJ8xFSPerd//NSfeDwAvfWJvKdZvdc6Ylk6tJCH4qFLbuxJX/w4A9Q+uNR3oLHVKqjpdMIgTgQ+iXjQEgarkyHRx7KkGKIWoumecjY9fs+7yBbedfvq1uSpBVNoogUKIjfXO/UfcevTj9XrdlCqgklCv1+umllUv8Vn2KyIuGW8hZlXoQWm878uNsTMkeKV8QA9JCIDqIACcfvrpUfl65T6568ZP/lCCv8EYy0Ahr5tKlWlla62j3but0yo5QWmuX6+/rQJnN7sT2r5QKDd6Ijcxfuu65fMfLNOrZnMgzL5w6LVMZkHIWj4X6UJUANHgomrvXi4dvRigs+szh7gPdQWUyN6WiEuPJ+JYVZSI2mVRWV7MOv306KVPHEB77/3r9od9+OEDdO1aoF6vU7PZyI4/5dy/UtbPiojuIsMs2IVBBiAKWmgrNRvSMZc/pwEAqfXphCp04Zylq4+jsSHFslugF95CRPizHIZmmtzAzke1aS/QtHUUgFvW96F9iBCVM2raRZK3cSUOXq9f+7GB67e/rtlLVx4N5iGoVtsrzhqFdFwVesrBF9z+oW9ecty2g5cNvZoIrxWXClBueiLVoCA8f8N3bvnunGW38KMaMGfpqgCSnpC1pHO9qcQ9KJwM4Oa5mCsj9SahWTYVE6ZK+nJukEhDoUwp0uMOB1W1NqpZFYWf2Hb5Nz5+8tJ6fcg8/PB6nSpAK0I6GyMiw81mM/T3J7bZbIRJ/rwhOWJ5+cQxJ5/5HRNFxweXFbWskhBeQOCXGDYaEAKghomMd26T66k9BICuu+667TowRgKShPk/Nn5ZVRd3Sh9Jlb13BACP4lHENL39+drySPT8DvWiu0nkUXstDPssawVj3p/n6h0kVgj/zFHMXryYKDaQUEYuIy4Fw5x56NKbrmkODIwgUa4PNbk5MPDT/qWrrrfV3sWuJK9LRy+4mqdSrrx54dknCslVAD1PoYF2qVhRGm6Q70/um6ajj9bFpdBcdd7O8JQCWRu9jKyZUppJcFAJBatcHgsEFQFJeDuAW2ZgvUwVak/t0C9osWn5A2BebIGf+TIfHm4cdvfspSvvjqs9dZ+NO1VYApEEUSJ6gQ3jLwfwfQN5WxT3GJ+OOoBsXv6AVAOYzb5kon1zhW2R7YpCvBOlKeUCB9dSMjz30PeseGmjQf85K49MgbTdgdse65EHG2YT1XhSHZP3P6jm7xGylhcf1gUJH3xg+fx7CwBL6vV6vh7M3I4shUySFFuQJLwzrnXjxo0EVaJFizfnYEhbRA5SrRFTDM1vatmZwswTVd3isKPGqvRokVMWt1gnJ94V1yLGRMVC7Q/CGBFzG25XJTVZln9/cFDRaDwHjjcJe3gb99Rca/TT37z0pIfrQ0Vt1xwIs5esfhPb6AiftTwxRMU/oiIGbbAyBI6rFWThbQAurI80qYn1ClUyS5of9unEQiIzTUVKjAFl1+vRZ160dyV1e0wCF5kFdN9A/GqInERsDhPxUGhgEGv+oL2d5tH9yWAuiG49dkRU6XmRy8Y8lVGj4KyJAPFeQF47x9Pnj4fQdu6fayLV+HRcCXzYnAtufcVw460/La6RjHJ+EVrqJvM6SAJwPyB96JWRosg/ctMP800P2kxcjFHMf5GUVJitkeBq9fqQeVTlBHFZzjTml9XeZaIiCGlbkz2pGyOekgiQEpS8rfTWsjA6H8AHZ1QOzOtZIkVHPMufYWFJfdjotPVVLgAoEKlh21KVTWB+mOLoweEPv+VHJUfaJNoeeJBJkLdQ1UBeikZD0N+/w3Ltt99+CiLVU856sYrmEovy2shsEw2buGRLiRBCUAXto63qPkmSjHXIxdBBOZEBXsLWQjIpsHSdosraH8BmTBEmg37HkyJ3tzshP/HERCEd36xx9AGoUt/goKIvH/W+4dvhg5CgNq7aINn502rV61qtVuSqk7WbIEMWOUaHqrs+c6ZpXj7wq9lLV18ZV3v+3rW2OVUqyNec5zHj2XvJ8nuyrOWgaqDKxFyJrAWMwucqA2LKI90khr8zQfSgDKOh5GWh2oLHKUua/Bel1Eq1YfQOVU0BtOZFb6mwAXlT6Y1dOnYigH8GAHZBybKWCqf2oG0mkNEUjYaMdGj+7gHSWcmdPRhvHe6zVFWVy8FslKeRkMj88tcHhrlRXDswuAlPyIn2Dq15KH2qTCdV2+miFKJz0xZPk7K4FFA9pT+576PTRx7zhZ+a7dZerI2t9xM/fOCy+ac8FU1TH2jyTlX7omFSgEYs3osx9vA3n3rGi+/4/LU/q9frcV9fnweAkRHYZrORzVtw3iuJw8HB52kmtK2qeDiC/MR7L5RPowBAPrJRzTl/cqPR+PCRR55Tqdfrvq+vT3OR9NocWwUWkkjeTF/K/ydFrUjTCYJVmhxlmd/EEHsqIh49JzWe5o9uBccV69LxK9Z9aODX9VcPmZGZM9EcGAizl6xeEFVqsyRL1Wvr53v09ly3pjFvfFeLU6Qq2qzXBaqkF999mUtHT2OK9xM4r5hE45lQIUIFIgb5s/MgKsFnaVnPmTZPlrcotcueHfWNJLOXrDpQid4Ysom836oso0Vh44plG03NVGgKvIfgJyDBt4WMSsoSMqjKwKzTr/3oQ9ed4SQyOVHQobtUgFQFAnrRoRfd+tKQpXGskXcWJlK8RMcmLmY2LwkhDe3rIlImYhG/8RuXnvyL2UtXX0o8ue7lochs2MQ93DFsrRRKTpI0wcO7iTCp6QQHzYKNq//Lb9vQ32zOv7cMRzvCKgoFbL0+ZP5z7ye4BG429q2nEjaei7XSIJImEHZesciULFUBscb0Bql87uQzLzp+5Sc/8kTHj2f1s86alm0L1zGbikC9ggxEjQ8eTPqtL970qY3zTln872xsnwQfiGCCd8KGLpq36Kxv3Hnjlfd3uj0AHHPKWe83xhzqvfOFwyqmgCjA5kpNYxnTji6ZnD+yVp/TiKcSlG2s2fiWX1WsuRxJwn3r12sDwKzkzh4aHW+IT4WrFZbWxId26XQdC4sidehPEjv8kcYT/ctWf9RUqpdLK1PqGCIYVIRFFUyS9wYyqBj2qdsfPKpQzecTiYYpjbBtQbShARvXekM65kDFPVAKJoqtC9ndFNJvg9hQKLymyK00Z1ZUmU4xJn6ZhEyK7h0Wn4qx8at6pu/5egDrLGIGubIqL0sFE7JxhehF5HGBBUjIqw1EZOOIAYSQBqZi1gYRSBBstce4dOvQrPcO7UlCx4aspUXzLFRJ2RhSCb/yE+OfVhYmgUjusO2REqoalDDTcDQg4vL2nVyEK2ysIZedCuDe8m0nxRyT0lyAUcjj9KHrzujgwRplE8HulCudf2PnXDDW9o+OjX3n2EVnX4FA/2phssDh1eko3mMMv8oHHzjvgA/GWuO8/6Hfm79XIL+fM8ZeEoIXJjKSw7x7iOhXjl6w+FrDdJcxdpMP2YGkZhEZOiFICEVHeZHDEBTQKM4bYSs921RHuQx2WqDGatL4Oa7xFMFEFVLQB7/20YEt9aEhMwIAAwOhd9nqs22l9rKQjmtIJ/5TK/Fdh160Zm9gC0ylRwEgajkdrcJgK1CRSLAX4MZ/E755CW3LhcqNkCQJf3krX6utbWeSsS/vCPGAKJFhyhVEaI8vaffvaafkjNrlkYSpkrHhwbmhPjJkNkpYoN7lCWW7GCIW8R4+nLvu4wv+c1e3Y/ayWx5nG1+VtzYVECcjGBuxBv92APdvR85OVvFKYM477WUyu0EIqS/QM6OT+uTAJoqCa41KZD/QG/TUuNpTda0chMp/jkJU6Y1cOnrz8KUn7XI3HHzB7dOhrTcy854qUo48NSFrKUiPft25K/f/9idOfjSf7kDouM0FCiq/9YmvohCBssmPTSZw8M4T88utsVcGdfAqsDaCiCAUkUlUVVTFWLYAv/+eK69MkyThb/+/TdeppGcaY18qIThisqoqBFRsZM9VkXODd2BjARCCd4GJpmQGRUQjl2XU0VKh5cMLGARRpcxM8HOaahLJHhPbHt8wvm3z9UmSMIpod+hFa/YmP74spKkUudQMarnvMTtWGKjPedNUodE2YRBBOKiOUrB2H5q9dGjBussGvl6vD/HITOBbAwMTs5es/oDh6GYNAVLGeA1Ulh0dPNB219jGfNtZA3eAm2Wxv+mi1QeR2FcHl4V8FolCFcHaivVu4sEH9vzJz/qSoXgGZuygOH8Mj/EMzBDZtuHOkI59jIlquaRCCUpGfAsKPe7gCz5zLlzaImM7aJiOFW1rGDuKdy1HTZCCIFCIsZVYFUGy1qIHPnbyY/3LVr9NQtZm2Yva1OSPP8Nt/cl9trZpwkzsU9sh1attmjD3XHLUtjlLV91tKj0LQjbmobA5WBR8VOndB2jVAVwNBJtTDaViSTuStWdubUnDpHBclYq5VKLOhwyaz6mh4JwUoIkpxktotdoTpxPjH1+z8pN31et1MzIygnuaza3HLFx8Cql+nY2piviMAAsiCd4HoJhc7lxQqBYqFKbtus5VlUo6Yd/0APkNbRSa+gAek6XMz22qCcPq/T8+dN0Z7qVDhSxqYCDwBUMXmkp1hm9tc3ntZaYz0XR09hyoQqUQvHOBlYnC2gjOZR8C9PV9fdDGALQY5Lp644GtxVHvXv9XxtJQ1moiAoFoGzignWQwBWggpWqTTSiVKxuxPodlHU4ycUU0+AyAhYJIqbh+Wo1GQ2Yk90nRtrNT8r2xnB6Zs2zl101U+zvJJnIKRBUi3kVx757kzOE+ir9mZYKgGijndqmMeArdyckBAohzqzCxgbjWj8WlZ91/+Sn3zVm6+jUgOzNkqSsq5ECqwlFsvMt+uG7ajx/C4IkKop1ed3+SlMqEW6BhQc5jIhTwrKj4QBpOAXAVEzsItWepEBA0j4+/1SlfNp9yx0NvIDpmrO0FYLz3AUShFOlqEAKBbBRbBuBd9pE1Kz95cWdTbL1eN82brn7wmAVnHWOMvTmOa893LoWK+FJ3i8n8ObZRBO8yX7T6MJQkZyo4WJNjVeP7bCU8CighUL7pAFWt/Q5RzV168PDgYCFqldsmxqatAEBoAs16XWYvHXoJE50dslZAiSqpqGgQlcJCEJEgqkEUQVTyv4NEfDrqbKX6ujlLVx/faJDUh5rt6clk7MX5ghdZHHPRq07leK7O3dp5aqnkoigp7vT3J/vuGv6N5w/tE1TeCYIxUbVm4p7IRjUbVXtr3rUCG397Xqs8+RCjYlYJGcVNNqoZa6vVKO61Nu6xxlYqttpLxFgcadbLbCsm6jFsK5GNq9bYqjVR1UZRj43iXhvFPdZGNWuiHsumZogMScBvxPuvqs/etXXzpln3X37KfUmSsELPjqftEbOJo1zAX7McVeKotocBmVVoNKTUn+6877ARAGgF2dd91nq80rNnxcZVa+OaNbZaIbCxPdNfd+iSVX8hUI1q040xlaqt9Fob1ypRtdcQofe32Wyik48CUFFvo5jBPKQSFij0R8xsoiiObfkVVyI2RiGy1mfhqDtuvPLiJEm40Ee2J4LV63WzZsU196Zh/DXBu08S6HEbxTaK4yiK48jGcWSsiZj5Ce/dJ5j4vKhSjYwxxkY2sjYygE4vI97mx5iJaY/IRoYNR9ZEBkBviAM9NxGvAEHWLZ9/y2TOVpAwy1YnJuqd5lujZV7dVnqVOJDSJBtEnX0/eZbBGkSh9E99ydCa5vr1Hs2G1utDpnnJwPCcJSu+rqAZBa/ki4FLRb8caQe1VvIAVMzQ4Eq1p9KaGP/66Muf9+UkSbgxOBjQaGC84pR99DbfGg0cRSReWRHEmMgG8ZvWXbbwlyXJuovGWQ8AE2LvkvHNxwMABxaBsKpQGN8KYjPh1IxZP3Y0grNKNoCCbUOcRBawIEWmhkS9iwA7QYYeI6k+snb5vMc7U+RGY0DmXDh0czq25Q6oeninYCawKMa3EmfR/fm1zQ27lkEoffUyGpuzbMU8H9wLg8u8qpAIq43YaUDNBGQaySXZxJbbxbmMIKpCJGGbUTYbivujz6y+A7WJikmkOLvj5qtX1uvJra66eVZw7iAlPJ/ATlQeiWC++8WbP/GjskNjZ4OlSudrrvjMLwGcVX/7OUnLh4MJ+peqYU+At4Lo4dCSb36pec2Gev29ezrb+i8VEQUZIqcAZS+Yji0AsFf6i5ab9vy3eJf2ei95SQJ1Pa0DNjzV/nharPju/my9PsTN5oD0L71tJkX4VxVnVYQ7W+i1Yy7L1OFhOtlq31aJkDeV3ihLx05/4NITP92fJHa/kZnabNalf8nKQwT6sXXLTzl43qLzLq3Wakuz1ng+2bgz5hV1koogBAERbVOV24j4/Ds+f8XmXQ+d3Tllid+3JQn3AzzcGAy/xQNM/mA+Y9msevSCs1ZHUXRicN4xE0wURS5LP1NNH3s3UN/VxC4qp0A/NYc4sMufe7aehfAsKlcmRXlBsw/Fprfifeqxwyh1nbrGRG3Idko3NkoCN1MG3jcruXPFMB5qoZlPJxtevuCBOUtvvjTvdT+PnMvWBwmbEGSbqj6hqpsYeAKGHjdETwSixw10k9PoV3ffeMWvOi5gygXlTaQ7sebTHtX2lK9Vrw+Z9jiF+lO8WhPo66trYxAKIhkG2vNqysj3ZK/RHKjL03BQrdeHzMa+9bTfzKkzITeuX0/Dg4MhGRyktQBv//1ncI+2t3ymKk8+hgMK02w2w6xZe0f1er3d0NwWPOSTwmS3nIVIcw5x6tN9chXMiDaHhqRQ01BbxrZd5Ox00F19/zmLeGWz5KHnr+g3cfVeDZlX6BSFAzpGwk3ue0w+MWQntTmBnYlrteBaS4YvOfHyjsFB7ZP5yCPPqdxzz5Xp7geMhAup0O8/enWtHWWOOvnMVZW4cpIE51VJTWQj59xn19x89Wn9/Yl9Js8g+GO13Y141Oxbr/3JDVUZs1fHtV7jMzLtGUjtDLKczZKDIKWuWlXBIh2OyW0ZlSoss4FXfOjgC1be0hwY+O/2MJviz0mnU0qSQRop5i1O1fXlncDNvj7tPozyD9U0KCSoaij04jxJUaz9H3UndsvxkiTJm02Xrn45G/55a9um/wKbXEXYnoJEIFISaP4H5QpD5P1lpOJVVPPJ7cSeiIiYWESAVLyp1HqsT18N4L/bQ1t3eDAEaaPRjWJ/rMZE06K4YjzyyXLVWg/G/NZpKDmf3X2k0/8UxysjyPBlJ/0IwNHP9kX9oT1dpmu/nfX19RUlPa3zWWa8816hxC0TEejBzozlf4o9bV7i2Xz4RNfhutZ1vK517XdsSZLwyMgIbR8NuzV517rWta51rWtd61rXuta1rnWta13rWte61rWuda1rXeta17qGzsfZd61rXeta17rWta51rWtd61rXuta1rnWta13rWte61rWude0P0/5/NdcMgJ5RUI8AAAAASUVORK5CYII=" alt="ABAPpdf" width="92" height="30" style="height:30px;width:auto;vertical-align:middle;margin-right:16px;"><button id="btnBack" class="back" type="button" title="Back to forms">← Forms</button><b id="formTitle">Untitled</b><span id="dirtyState" class="save-state">No changes</span></td><td align="right"><button id="btnEditForm" type="button" class="hidden"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Edit</button><button id="btnData" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Data &amp; page</button><button id="btnXmlExport" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 14v5h14v-5"/></svg>Export XML</button><button id="btnXmlImport" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 14v5h14v-5"/></svg>Import XML</button><input id="xmlFile" type="file" accept=".xml,application/xml" class="hidden"><button id="btnLocalPreview" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Local preview</button><button id="btnPdf" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h4"/></svg>Render PDF</button><button id="btnSave" class="primary" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg>Save version</button><button id="btnVersion" class="hidden" type="button">Save version</button></td></tr></table>
-  <div class="tools"><div class="tool-group"><button id="btnUndo" type="button" title="Undo (Ctrl+Z)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="btnRedo" type="button" title="Redo (Ctrl+Y)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button></div><div class="tool-group"><button id="btnDuplicate" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Duplicate</button><button id="btnDelete" type="button" class="danger"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5.5M14 11v5.5"/></svg>Delete</button></div><div class="tool-group"><button id="btnAlignLeft" type="button" title="Align to printable left edge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3v18"/><rect x="8" y="6" width="11" height="4" rx="1"/><rect x="8" y="14" width="7" height="4" rx="1"/></svg>Align left</button><button id="btnAlignCenter" type="button" title="Center on printable area"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18"/><rect x="5" y="6" width="14" height="4" rx="1"/><rect x="7.5" y="14" width="9" height="4" rx="1"/></svg>Center</button><button id="btnAlignRight" type="button" title="Align to printable right edge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 3v18"/><rect x="5" y="6" width="11" height="4" rx="1"/><rect x="9" y="14" width="7" height="4" rx="1"/></svg>Align right</button><button id="btnFront" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/><path d="M14.5 17v-5M12 14.5l2.5-2.5 2.5 2.5"/></svg>Bring forward</button></div><div class="tool-group zoom-tools"><label><input id="snapGrid" type="checkbox"> Snap 8 px</label><button id="btnZoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button id="btnZoomIn" type="button" aria-label="Zoom in">+</button><button id="btnFit" type="button">Fit</button></div></div>
+  <div class="tools"><div class="tool-group"><button id="btnUndo" type="button" title="Undo (Ctrl+Z)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button><button id="btnRedo" type="button" title="Redo (Ctrl+Y)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Redo</button></div><div class="tool-group"><button id="btnDuplicate" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Duplicate</button><button id="btnDelete" type="button" class="danger"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5.5M14 11v5.5"/></svg>Delete</button></div><div class="tool-group"><button id="btnAlignLeft" type="button" title="Align to printable left edge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3v18"/><rect x="8" y="6" width="11" height="4" rx="1"/><rect x="8" y="14" width="7" height="4" rx="1"/></svg>Align left</button><button id="btnAlignCenter" type="button" title="Center on printable area"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18"/><rect x="5" y="6" width="14" height="4" rx="1"/><rect x="7.5" y="14" width="9" height="4" rx="1"/></svg>Center</button><button id="btnAlignRight" type="button" title="Align to printable right edge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 3v18"/><rect x="5" y="6" width="11" height="4" rx="1"/><rect x="9" y="14" width="7" height="4" rx="1"/></svg>Align right</button><button id="btnFront" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/><path d="M14.5 17v-5M12 14.5l2.5-2.5 2.5 2.5"/></svg>Bring forward</button><button id="btnBackward" type="button" title="Move the object one layer back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="11" height="11" rx="1.5"/><path d="M9 15v3.5a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 9H15"/><path d="M9.5 7v5M7 9.5l2.5 2.5 2.5-2.5"/></svg>Send backward</button></div><div class="tool-group zoom-tools"><label><input id="snapGrid" type="checkbox"> Snap 8 px</label><button id="btnZoomOut" type="button" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button id="btnZoomIn" type="button" aria-label="Zoom in">+</button><button id="btnFit" type="button">Fit</button></div></div>
   <table class="work"><tr><td class="side"><div class="side-scroll"><div class="box"><h2>OBJECT LIBRARY</h2><p class="note">Click or drag an object</p><div class="palette">
 <button class="pal" type="button" draggable="true" data-kind="text"><span>T</span>Text</button><button class="pal" type="button" draggable="true" data-kind="textfield"><span>{ }</span>Data field</button><button class="pal" type="button" draggable="true" data-kind="numeric"><span>123</span>Numeric</button><button class="pal" type="button" draggable="true" data-kind="decimal"><span>0.00</span>Decimal</button><button class="pal" type="button" draggable="true" data-kind="datetime"><span>▣</span>Date / time</button><button class="pal" type="button" draggable="true" data-kind="image"><span>▧</span>Image</button><button class="pal" type="button" draggable="true" data-kind="checkbox"><span>☑</span>Check box</button><button class="pal" type="button" draggable="true" data-kind="radio"><span>◉</span>Radio button</button><button class="pal" type="button" draggable="true" data-kind="dropdown"><span>▾</span>Drop-down</button><button class="pal" type="button" draggable="true" data-kind="signature"><span>✎</span>Signature</button><button class="pal" type="button" draggable="true" data-kind="line"><span>―</span>Line</button><button class="pal" type="button" draggable="true" data-kind="rectangle"><span>□</span>Rectangle</button><button class="pal" type="button" draggable="true" data-kind="circle"><span>○</span>Circle</button><button class="pal" type="button" draggable="true" data-kind="html"><span>&lt;/&gt;</span>HTML</button></div></div>
     <div class="box"><h2>TABLE</h2><button class="pal table-tool" type="button" draggable="true" data-kind="table"><span>▦</span>Table</button><p class="note table-note">Columns, headers, static rows, or ABAP table binding.</p></div>
@@ -72,10 +72,10 @@ input:focus,select:focus,textarea:focus,button:focus{outline-color:#83a9cb}input
   <div class="statusbar"><span id="objectStatus">0 objects</span><span id="positionStatus"></span></div>
 </div>
 <div id="dataPanel" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="dataTitle"><div class="drawer-card"><div class="drawer-head"><div><div class="eyebrow">DOCUMENT SETUP</div><h2 id="dataTitle">Data &amp; page</h2></div><button id="btnCloseData" type="button" aria-label="Close document setup">✕</button></div><div class="drawer-body"><div class="setup-grid"><label>Page size<select id="pageSize"><option value="A4">A4</option><option value="A3">A3</option><option value="A5">A5</option><option value="LETTER">LETTER</option><option value="LEGAL">LEGAL</option></select></label><label>Orientation<select id="orient"><option value="P">Portrait</option><option value="L">Landscape</option></select></label></div><label class="field-label">Margins in millimetres</label><div class="margin-grid"><label>Top<input id="mTop" type="number" min="0" max="500" value="12"></label><label>Right<input id="mRight" type="number" min="0" max="500" value="10"></label><label>Bottom<input id="mBottom" type="number" min="0" max="500" value="16"></label><label>Left<input id="mLeft" type="number" min="0" max="500" value="10"></label></div><label class="field-label" for="ddicEdit">DDIC structure</label><input id="ddicEdit" type="text" placeholder="For example: SFLIGHT"><p class="note">Required when previewing bound fields. Use exact ABAP component names in the sample data.</p><div class="editor-heading"><label for="sample">Sample JSON</label><button id="btnFormatJson" type="button">Validate &amp; format</button></div><textarea id="sample" spellcheck="false" class="code-editor" aria-label="Sample JSON">{}</textarea><div id="jsonStatus" class="note" role="status"></div><div id="sourceSection" style="display:none"><label class="field-label" for="rawHtml">Existing HTML source</label><textarea id="rawHtml" class="code-editor" spellcheck="false"></textarea><label class="field-label" for="rawCss">Existing CSS</label><textarea id="rawCss" class="code-editor short" spellcheck="false"></textarea><p class="note">Source HTML is preserved without conversion to positioned objects.</p></div><label class="field-label" for="header">Header HTML</label><textarea id="header" spellcheck="false" class="code-editor short" placeholder="Optional HTML header"></textarea><label class="field-label" for="pageNumFmt">Page numbers</label><select id="pageNumFmt"><option value="none">None</option><option value="pageSlash">Page 1 / 3</option><option value="of">Page 1 of 3</option><option value="slash">1 / 3</option><option value="num">1</option><option value="dash">- 1 -</option><option value="page">Page 1</option><option value="arOf">صفحة ١ من ٣</option><option value="arPage">صفحة 1 من 3</option><option value="arSlash">١ / ٣</option><option value="custom">Custom footer</option></select><label class="field-label" for="pageNumPos">Page number position</label><select id="pageNumPos"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select><label class="field-label" for="footer">Footer HTML</label><textarea id="footer" spellcheck="false" class="code-editor short" placeholder="Optional HTML footer"></textarea><p class="note">The choice writes the footer. Save PDF prints that format, including Arabic digits. Render PDF fills the same footer.</p></div><div class="drawer-actions"><button id="btnApplyData" class="primary" type="button">Apply changes</button></div></div></div>
-<div id="preview" role="dialog" aria-label="PDF preview"><div class="bar">PDF preview <button id="btnPrintPreview" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 14v5h14v-5"/></svg>Save PDF</button><button id="btnClosePdf" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div><iframe id="pdfFrame" title="PDF preview" width="100%" height="480" frameborder="0"></iframe></div>
+<div id="previewShade"></div><div id="preview" role="dialog" aria-label="PDF preview"><div class="bar">PDF preview <button id="btnPrintPreview" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 14v5h14v-5"/></svg>Save PDF</button><button id="btnClosePdf" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button></div><iframe id="pdfFrame" title="PDF preview" width="100%" height="480" frameborder="0"></iframe></div>
 <textarea id="html" class="hidden"></textarea><textarea id="css" class="hidden"></textarea><textarea id="abappdf-data" class="hidden">ABAPPDF_JSON</textarea><input id="abappdf-open" type="hidden" value="">
 <iframe id="abapSink" name="abapSink" title="Save acknowledgement" class="hidden"></iframe>
-<form id="abapPost" method="post" action="sapevent:SAVE_ASYNC" target="abapSink" class="hidden"><textarea id="abapPayload" name="payload"></textarea></form><form id="abapLoad" method="post" action="sapevent:LOAD_FORM" target="abapSink" class="hidden"><input id="abapLoadId" name="payload"><input id="abapLoadView" name="view"></form>
+<form id="abapPost" method="post" action="sapevent:SAVE_ASYNC" target="abapSink" class="hidden"><textarea id="abapPayload" name="payload"></textarea></form><form id="abapLoad" method="post" action="sapevent:LOAD_FORM" target="abapSink" class="hidden"><input id="abapLoadId" name="payload"><input id="abapLoadView" name="view"><input id="abapLoadVer" name="ver"></form><form id="abapVers" method="post" action="sapevent:LOAD_VERSIONS" target="abapSink" class="hidden"><input id="abapVersId" name="payload"></form>
 <script>
 var ABAPPDF_CONTEXT = null;
 function openForm(formName) {
@@ -727,7 +727,7 @@ function openForm(formName) {
   function showBench() {
     $("entry").style.display = "none";
     $("bench").style.display = "block";
-    $("formTitle").innerHTML = esc(currentId || "abapPDF") + (viewOnly ? " (view only)" : "");
+    $("formTitle").innerHTML = esc(currentId || "ABAPpdf") + (viewOnly ? " (view only)" : "");
     paint();
   }
   function grayControl(el, on) {
@@ -751,7 +751,7 @@ function openForm(formName) {
   }
   function readPanels(on) {
     var names = ["side", "inspect", "side-scroll", "inspector-heading"];
-    var buttons = ["btnUndo", "btnRedo", "btnDuplicate", "btnDelete", "btnAlignLeft", "btnAlignCenter", "btnAlignRight", "btnFront"];
+    var buttons = ["btnUndo", "btnRedo", "btnDuplicate", "btnDelete", "btnAlignLeft", "btnAlignCenter", "btnAlignRight", "btnFront", "btnBackward"];
     var fields = ["pageSize", "orient", "mTop", "mRight", "mBottom", "mLeft", "fontPick", "fontSize", "colorPick", "fillPick"];
     var n, i, k, list, nodes, tag, el;
     for (n = 0; n < names.length; n++) {
@@ -783,7 +783,7 @@ function openForm(formName) {
     if ($("btnEditForm")) { $("btnEditForm").className = viewOnly ? "" : "hidden"; }
     // A form opened to view has nothing to save; Edit takes the place of Save version.
     if ($("btnSave")) { $("btnSave").style.display = viewOnly ? "none" : ""; }
-    if ($("formTitle")) { $("formTitle").innerHTML = esc(currentId || "abapPDF") + (viewOnly ? " (view only)" : ""); }
+    if ($("formTitle")) { $("formTitle").innerHTML = esc(currentId || "ABAPpdf") + (viewOnly ? " (view only)" : ""); }
     if (!viewOnly && $("layers")) { paintLayers(); }
   }
   function findForm(id) {
@@ -951,7 +951,26 @@ function openForm(formName) {
     if (!CTX.previewPdf) { return; }
     $("pdfFrame").src = "data:application/pdf;base64," + String(CTX.previewPdf).replace(/\s/g, "");
     $("preview").style.display = "block";
+    setPreviewOpen(true);
   }
+  // While the preview is open the designer behind it does not scroll: the page is locked and
+  // a transparent layer takes the mouse wheel outside the preview.
+  function setPreviewOpen(on) {
+    var root = document.documentElement;
+    root.className = String(root.className || "").replace(/(^|\s)preview-open(\s|$)/g, " ").replace(/^\s+|\s+$/g, "");
+    if (on) { root.className += (root.className ? " " : "") + "preview-open"; }
+    $("previewShade").style.display = on ? "block" : "none";
+  }
+  (function () {
+    var shade = $("previewShade");
+    function stop(e) { e = e || window.event; if (e.preventDefault) { e.preventDefault(); } e.returnValue = false; return false; }
+    if (!shade) { return; }
+    if (shade.addEventListener) {
+      shade.addEventListener("wheel", stop, { passive: false });
+      shade.addEventListener("mousewheel", stop, { passive: false });
+      shade.addEventListener("touchmove", stop, { passive: false });
+    } else if (shade.attachEvent) { shade.attachEvent("onmousewheel", stop); }
+  }());
 
   // Studio extension: keeps the v1 store/open bridge and adds editor behavior.
   var zoom = 1, panelPage = '', history = [], historySelections = [], historyIndex = -1, restoring = false;
@@ -1198,6 +1217,10 @@ function openForm(formName) {
       if (!viewOnly && n === selected) { html += '<span class="handle nw"></span><span class="handle n"></span><span class="handle ne"></span><span class="handle w"></span><span class="handle e"></span><span class="handle sw"></span><span class="handle s"></span><span class="handle se"></span>'; }
       html += '</div>';
     }
+    if (!viewOnly && selected >= 0 && widgets[selected] && widgetPage(widgets[selected]) === currentPage) {
+      w = widgets[selected];
+      html += '<div class="sel-frame" style="left:' + w.x + 'px;top:' + w.y + 'px;width:' + w.w + 'px;height:' + w.h + 'px;"></div>';
+    }
     if (!shown) { html = '<div class="hint">' + (legacyHtml !== null ? 'HTML template preserved.<br>Use Data &amp; page to edit its source.' : 'Your next document starts here.<br><small>Click or drag an object from the left.</small>') + '</div>'; }
     for (n = 0; n < alignGuides.length; n++) {
       if (alignGuides[n].dir === "v") {
@@ -1230,7 +1253,7 @@ function openForm(formName) {
     $("layerCount").innerHTML = String(shown);
     buttons = $("layers").getElementsByTagName('button');
     for (n = 0; n < buttons.length; n++) { buttons[n].onclick = function () { selected = Number(this.getAttribute('data-layer')); paint(); }; }
-    $("btnDuplicate").disabled = $("btnDelete").disabled = $("btnAlignLeft").disabled = $("btnAlignCenter").disabled = $("btnAlignRight").disabled = $("btnFront").disabled = selected < 0;
+    $("btnDuplicate").disabled = $("btnDelete").disabled = $("btnAlignLeft").disabled = $("btnAlignCenter").disabled = $("btnAlignRight").disabled = $("btnFront").disabled = $("btnBackward").disabled = selected < 0;
   }
   function edgeList(skip) {
     var bounds = pagePx(), xs = [], ys = [], n, o;
@@ -1502,7 +1525,28 @@ function openForm(formName) {
     $("btnAlignLeft").onclick = function () { if (current()) { current().x = 0; paint(); } };
     $("btnAlignCenter").onclick = function () { if (current()) { current().x = Math.round((pagePx()[0] - current().w) / 2); paint(); } };
     $("btnAlignRight").onclick = alignRight;
-    $("btnFront").onclick = function () { if (selected >= 0 && selected < widgets.length - 1) { var a = widgets[selected]; widgets[selected] = widgets[selected + 1]; widgets[++selected] = a; paint(); } };
+    // Layer order is the order of the objects: a later object is drawn on top.
+    // One step forward or back means past the next object on the same page that
+    // overlaps the selected one, so every click changes what is seen.
+    function overlaps(a, b) {
+      return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+    }
+    function moveLayer(step) {
+      var n, w;
+      if (selected < 0) { return; }
+      w = widgets[selected];
+      for (n = selected + step; n >= 0 && n < widgets.length; n += step) {
+        if ((widgetPage(widgets[n]) === widgetPage(w) || widgets[n].everyPage || w.everyPage) && overlaps(widgets[n], w)) {
+          widgets.splice(selected, 1);
+          widgets.splice(n, 0, w);
+          selected = n;
+          paint();
+          return;
+        }
+      }
+    }
+    $("btnFront").onclick = function () { moveLayer(1); };
+    $("btnBackward").onclick = function () { moveLayer(-1); };
     $("btnData").onclick = openData; $("btnCloseData").onclick = function () { closeData(false); };
     $("btnApplyData").onclick = function () { closeData(true); };
     $("pageNumFmt").onchange = function () {
@@ -1612,18 +1656,35 @@ function openForm(formName) {
     reader.onload=function(){
       var source=safeImage(String(reader.result));
       if(!source){fail();return;}
+      // The PDF engine prints JPEG and non-interlaced PNG (8-bit when transparent).
+      // Other files are re-encoded: PNG when they have transparency, JPEG otherwise.
+      var isJpeg=/^data:image\/jpe?g;/i.test(source),pngOk=false;
+      if(/^data:image\/png;/i.test(source)){try{var hd=atob(source.substring(source.indexOf(',')+1,source.indexOf(',')+45)),dep=hd.charCodeAt(24),ct=hd.charCodeAt(25);
+        pngOk=hd.charCodeAt(28)===0&&(ct===0||ct===2||ct===3||((ct===4||ct===6)&&dep===8));}catch(eh){pngOk=false;}}
       var img=new Image();img.onerror=fail;img.onload=function(){
-        if(source.length<=409600){finish(source);return;}
+        if((isJpeg||pngOk)&&source.length<=409600){finish(source);return;}
         try {
-          var canvas=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.width,img.height)),result;
-          canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
-          canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-          result=canvas.toDataURL('image/png');
-          while(result.length>409600 && canvas.width>64 && canvas.height>64){
-            var next=document.createElement('canvas');next.width=Math.round(canvas.width*.75);next.height=Math.round(canvas.height*.75);
-            next.getContext('2d').drawImage(canvas,0,0,next.width,next.height);canvas=next;result=canvas.toDataURL('image/png');
+          var see=document.createElement('canvas'),px,n,clear=false;
+          see.width=Math.max(1,Math.min(64,img.width));see.height=Math.max(1,Math.min(64,img.height));
+          see.getContext('2d').drawImage(img,0,0,see.width,see.height);
+          try{px=see.getContext('2d').getImageData(0,0,see.width,see.height).data;for(n=3;n<px.length;n+=4){if(px[n]<255){clear=true;break;}}}catch(e){clear=false;}
+          var scale=Math.min(1,1600/Math.max(img.width,img.height)),canvas,result,quality=0.9;
+          function paintTo(src,w,h){var c=document.createElement('canvas'),g;c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));
+            g=c.getContext('2d');if(!clear){g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);}g.drawImage(src,0,0,c.width,c.height);return c;}
+          if(clear){
+            canvas=paintTo(img,img.width*scale,img.height*scale);result=canvas.toDataURL('image/png');
+            while(result.length>409600&&canvas.width>64&&canvas.height>64){canvas=paintTo(canvas,canvas.width*.75,canvas.height*.75);result=canvas.toDataURL('image/png');}
+            if(result.length>409600||result.indexOf('data:image/png')!==0){fail();return;}
+            finish(result);return;
           }
-          if(result.length>409600){fail();return;}finish(result);
+          canvas=paintTo(img,img.width*scale,img.height*scale);
+          result=canvas.toDataURL('image/jpeg',quality);
+          while(result.length>409600&&quality>0.55){quality-=0.1;result=canvas.toDataURL('image/jpeg',quality);}
+          while(result.length>409600&&canvas.width>64&&canvas.height>64){
+            canvas=paintTo(canvas,canvas.width*.75,canvas.height*.75);result=canvas.toDataURL('image/jpeg',quality);
+          }
+          if(result.length>409600||result.indexOf('data:image/jpeg')!==0){fail();return;}
+          finish(result);
         }catch(e){fail();}
       };img.src=source;
     };
@@ -2459,7 +2520,9 @@ function openForm(formName) {
   window.abapFailed=function(message){if(!saveJob){return;}saveJob=null;saveBusy(false);showToast(message||'Save failed. Your changes are still in the designer.');};
   // Open a saved form without rebuilding the page: ABAP answers in the hidden frame with this form only.
   var loadJob=null;
-  function loadFallback(job){go('EDIT','form_id='+encodeURIComponent(job.id)+(job.view?'&pdf=X':''));}
+  // An older version opened from the Versions panel and not changed since.
+  var oldDraft=null;
+  function loadFallback(job){if(job.ver){showToast('Version '+job.ver+' could not be opened.');return;}go('EDIT','form_id='+encodeURIComponent(job.id)+(job.view?'&pdf=X':''));}
   function loadDone(){
     if(!loadJob){return;}
     var job=loadJob,doc,title,data,form,key,box;
@@ -2475,23 +2538,47 @@ function openForm(formName) {
     loadJob=null;clearInterval(job.timer);
     try{data=JSON.parse(doc.getElementById('formData').value);}
     catch(e){loadFallback(job);return;}
+    applyLoaded(job,data);
+  }
+  // A stored form arrived (from SAP GUI or from the cloud HTTP API): show it.
+  function applyLoaded(job,data){
+    var form,key;
+    if(job.ver&&data.activeVersion&&data.version!==data.activeVersion){openOldVersion(job,data);return;}
     form=findForm(data.id)||findForm(job.id);
     if(!form){form={id:data.id};CTX.forms.push(form);}
     for(key in data){if(Object.prototype.hasOwnProperty.call(data,key)&&key!=='fields'){form[key]=data[key];}}
     form.saved=true;
     CTX.formId=data.id;CTX.ddic=data.ddic||'';CTX.fields=data.fields||[];
     CTX.version=data.version||'';CTX.description=data.description||'';CTX.package=data.package||'$TMP';
+    // The form now shows what is stored, so it starts clean with a fresh undo history.
+    oldDraft=null;historyForm=null;
     showToast('');setViewOnly(job.view);openLocal(form);
+    cleanStates[data.id]=capture();updateHistoryUI();
+  }
+  // An older version is opened from a copy, so the stored form in this session stays the active one.
+  // The designer shows it as unsaved changes: Save version stores it as a new active version.
+  function openOldVersion(job,data){
+    var form=findForm(data.id)||{id:data.id},copy={},key;
+    for(key in form){if(Object.prototype.hasOwnProperty.call(form,key)){copy[key]=form[key];}}
+    for(key in data){if(Object.prototype.hasOwnProperty.call(data,key)&&key!=='fields'){copy[key]=data[key];}}
+    copy.saved=true;copy.version=data.activeVersion;
+    CTX.formId=data.id;CTX.ddic=data.ddic||'';CTX.fields=data.fields||[];
+    CTX.version=data.activeVersion;CTX.description=data.description||'';CTX.package=data.package||'$TMP';
+    historyForm=null;setViewOnly(job.view);openLocal(copy);
+    cleanStates[data.id]=null;oldDraft={id:data.id,state:capture()};updateHistoryUI();
+    showToast(job.view?'Version '+data.version+' is open (view only). The active version is '+data.activeVersion+'.':
+      'Version '+data.version+' is open. Click Save version to restore it as a new version.');
   }
   window.abapFormLoaded=function(){setTimeout(loadDone,0);};
-  window.ABAPPDF_LOAD_FORM=function(id,view){
+  window.ABAPPDF_APPLY_LOADED=applyLoaded;
+  window.ABAPPDF_LOAD_FORM=function(id,view,ver){
     if(saveJob){showToast('A save is in progress. Open the form when it has finished.');return;}
     if(loadJob){return;}
-    var job={id:id,view:!!view,at:new Date().getTime()};
+    var job={id:id,view:!!view,ver:ver||'',at:new Date().getTime()};
     try{
       var doc=$('abapSink').contentWindow.document;
       doc.open();doc.write('<html><head><title>ABAPPDF_WAIT</title></head><body></body></html>');doc.close();
-      $('abapLoadId').value=id;$('abapLoadView').value=view?'X':'';
+      $('abapLoadId').value=id;$('abapLoadView').value=view?'X':'';$('abapLoadVer').value=job.ver;
       loadJob=job;showToast('Opening '+id+'…');
       job.timer=setInterval(loadDone,150);
       $('abapLoad').submit();
@@ -2706,7 +2793,7 @@ function openForm(formName) {
     }
     if(legacyHtml!==null){showToast('Use Render PDF for source HTML templates.');return;}
     var mm=pageMm(),m=marginValues();
-    doc.open();doc.write('<!doctype html><html><head><meta charset="utf-8"><style>@page{size:'+mm[0]+'mm '+mm[1]+'mm;margin:0;}body{margin:0;padding:28px 0;background:#e4e8ec;font-family:Arial}.local-paper{margin:0 auto 28px;background:#fff;box-shadow:0 2px 12px rgba(35,51,63,.22);break-after:page;page-break-after:always}.local-paper:last-child{margin-bottom:0;break-after:auto;page-break-after:auto}@media print{body{padding:0;background:#fff}.local-paper{margin:0;box-shadow:none}}.ref-grid td{padding:3px;}img{max-width:100%}</style></head><body>'+content+'</body></html>');doc.close();$('preview').style.display='block';showToast('Local sample preview ready. Press Save PDF to download the file.');
+    doc.open();doc.write('<!doctype html><html><head><meta charset="utf-8"><style>@page{size:'+mm[0]+'mm '+mm[1]+'mm;margin:0;}body{margin:0;padding:28px 0;background:#e4e8ec;font-family:Arial}.local-paper{margin:0 auto 28px;background:#fff;box-shadow:0 2px 12px rgba(35,51,63,.22);break-after:page;page-break-after:always}.local-paper:last-child{margin-bottom:0;break-after:auto;page-break-after:auto}@media print{body{padding:0;background:#fff}.local-paper{margin:0;box-shadow:none}}.ref-grid td{padding:3px;}img{max-width:100%}</style></head><body>'+content+'</body></html>');doc.close();$('preview').style.display='block';setPreviewOpen(true);showToast('Local sample preview ready. Press Save PDF to download the file.');
   }
   function pdfText(value) {
     var s = latinDigits(String(value == null ? "" : value)), out = "", i, c;
@@ -2752,6 +2839,33 @@ function openForm(formName) {
       if ((n & 31) === 31) { out += "\n"; }
     }
     return out + ">";
+  }
+  function pdfImageElement(img, style, widthPx, heightPx) {
+    var canvas, ctx, iw, ih, scale, cw, ch, fit, s, dw, dh, data, rgb = [], alpha = [], n;
+    iw = img.naturalWidth; ih = img.naturalHeight;
+    if (!img.complete || !iw || !ih) { return null; }
+    canvas = document.createElement("canvas");
+    if (!canvas.getContext) { return null; }
+    scale = Math.min(2, 1200 / Math.max(widthPx, heightPx, 1));
+    cw = Math.max(1, Math.round(widthPx * scale)); ch = Math.max(1, Math.round(heightPx * scale));
+    canvas.width = cw; canvas.height = ch;
+    ctx = canvas.getContext("2d");
+    fit = style.objectFit || "fill";
+    if (fit === "contain" || fit === "cover" || fit === "scale-down") {
+      s = fit === "cover" ? Math.max(cw / iw, ch / ih) : Math.min(cw / iw, ch / ih);
+      if (fit === "scale-down") { s = Math.min(s, scale); }
+      dw = iw * s; dh = ih * s;
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    } else {
+      ctx.drawImage(img, 0, 0, cw, ch);
+    }
+    try { data = ctx.getImageData(0, 0, cw, ch).data; }
+    catch (eRead) { return null; }
+    for (n = 0; n < data.length; n += 4) {
+      rgb.push(data[n], data[n + 1], data[n + 2]);
+      alpha.push(data[n + 3]);
+    }
+    return { w: cw, h: ch, rgb: rgb, alpha: alpha };
   }
   function pdfTextImage(text, style, widthPx, heightPx) {
     var canvas, ctx, scale = 2, fs, lines, i, data, rgb, alpha, n, padL, padT, padR, align, tx, ty, weight, font;
@@ -2871,6 +2985,14 @@ function openForm(formName) {
         w = box.width * 72 / 96;
         h = box.height * 72 / 96;
         if (w < 0.4 || h < 0.4) { continue; }
+        if (el.tagName === "IMG") {
+          painted = pdfImageElement(el, style, box.width, box.height);
+          if (painted) {
+            cmd += "q " + pdfNum(w) + " 0 0 " + pdfNum(h) + " " + pdfNum(x) + " " + pdfNum(pageH - y - h) + " cm /Im" + images.length + " Do Q\n";
+            images.push(painted);
+          }
+          continue;
+        }
         fill = pdfColor(style.backgroundColor);
         bw = parseFloat(style.borderTopWidth) || 0;
         if (fill || (bw > 0 && style.borderTopStyle !== "none")) {
@@ -3056,7 +3178,7 @@ function openForm(formName) {
         renderList();
       }
     };
-    $("btnClosePdf").onclick = function () { $("preview").style.display = "none"; $("pdfFrame").src = ""; };
+    $("btnClosePdf").onclick = function () { $("preview").style.display = "none"; setPreviewOpen(false); $("pdfFrame").src = ""; };
     $("btnBack").onclick = function () { if (!viewOnly) { rememberLocal(); } showEntry(); };
     $("btnEditForm").onclick = function () { setViewOnly(false); paint(); };
     $("btnSave").onclick = function () { submitDesigner("save"); };
@@ -5651,7 +5773,7 @@ function openForm(formName) {
       if ($("positionStatus")) { $("positionStatus").innerHTML = multi.length + " objects selected · Ctrl/Shift+click adds or removes one · Esc clears"; }
       if ($("selectionTitle")) { $("selectionTitle").innerHTML = multi.length + " objects selected"; }
       $("btnDuplicate").disabled = $("btnDelete").disabled = $("btnAlignLeft").disabled =
-        $("btnAlignCenter").disabled = $("btnAlignRight").disabled = $("btnFront").disabled = false;
+        $("btnAlignCenter").disabled = $("btnAlignRight").disabled = $("btnFront").disabled = $("btnBackward").disabled = false;
     }
     paint = function () { basePaint(); decorate(); };
     function repaintSheet() { paintSheet(); decorate(); }
@@ -5842,6 +5964,13 @@ function openForm(formName) {
       for (n = 0; n < moved.length; n++) { widgets.push(moved[n]); multi.push(widgets.length - 1); }
       k = multi.length; selected = multi[k - 1]; paint();
     }
+    function backGroup() {
+      var list = members(), moved = [], n;
+      for (n = list.length - 1; n >= 0; n--) { moved.unshift(widgets.splice(list[n], 1)[0]); }
+      multi = [];
+      for (n = 0; n < moved.length; n++) { widgets.splice(n, 0, moved[n]); multi.push(n); }
+      selected = multi[multi.length - 1]; paint();
+    }
     function alignGroup(how) {
       var n, w, l = 1e9, r = -1e9, mid;
       for (n = 0; n < multi.length; n++) { w = widgets[multi[n]]; l = Math.min(l, w.x); r = Math.max(r, w.x + w.w); }
@@ -5860,13 +5989,14 @@ function openForm(formName) {
     }
     document.addEventListener("click", function (ev) {
       var node = ev.target || ev.srcElement, id;
-      while (node && !(node.id && /^btn(Delete|Duplicate|AlignLeft|AlignCenter|AlignRight|Front)$/.test(node.id))) { node = node.parentNode; }
+      while (node && !(node.id && /^btn(Delete|Duplicate|AlignLeft|AlignCenter|AlignRight|Front|Backward)$/.test(node.id))) { node = node.parentNode; }
       if (!node || !active() || !benchOpen()) { return; }
       id = node.id;
       stop(ev);
       if (id === "btnDelete") { removeGroup(); }
       else if (id === "btnDuplicate") { duplicateGroup(); }
       else if (id === "btnFront") { frontGroup(); }
+      else if (id === "btnBackward") { backGroup(); }
       else { alignGroup(id === "btnAlignLeft" ? "left" : id === "btnAlignRight" ? "right" : "center"); }
     }, true);
 
@@ -5929,6 +6059,130 @@ function openForm(formName) {
     document.addEventListener("click", after, false);
     // Test seam: indices of the selected group.
     window.ABAPPDF_MULTI = function () { return multi.slice(0); };
+  }());
+  // Version history: list the stored versions of the open form and open one of them.
+  (function installVersions() {
+    var panel, btn, verJob = null;
+    if (!$("btnSave")) { return; }
+    function attr(text) { return String(text == null ? "" : text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    panel = document.createElement("div");
+    panel.id = "versionPanel";
+    panel.className = "drawer hidden";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    panel.innerHTML = '<div class="drawer-card"><div class="drawer-head"><div><div class="eyebrow">FORM HISTORY</div>' +
+      '<h2 id="versionTitle">Versions</h2></div><button id="btnCloseVersions" type="button" aria-label="Close versions">\u2715</button></div>' +
+      '<div class="drawer-body"><p class="note">Every save is kept as a version. Open an older version to check it; ' +
+      'click Save version to restore it as the new active version.</p><div id="versionList"></div></div></div>';
+    document.body.appendChild(panel);
+    (function () {
+      var css = '#versionList table{width:100%;border-collapse:collapse;margin-top:8px}' +
+        '#versionList th{text-align:left;font-size:11px;color:#7b8b97;font-weight:600;padding:6px 8px;border-bottom:1px solid #e3eaee}' +
+        '#versionList td{padding:8px;border-bottom:1px solid #eef2f4;vertical-align:middle}' +
+        '#versionList td.act{text-align:right}' +
+        '.ver-badge{display:inline-block;background:#e6f4f1;color:#087f73;border-radius:10px;padding:1px 8px;font-size:11px;margin-left:6px}';
+      var st = document.createElement("style"), head = document.getElementsByTagName("head")[0] || document.body;
+      st.type = "text/css";
+      if (st.styleSheet) { st.styleSheet.cssText = css; } else { st.appendChild(document.createTextNode(css)); }
+      head.appendChild(st);
+    }());
+    function closePanel() { panel.className = "drawer hidden"; verJob = null; }
+    function showList(html) { $("versionList").innerHTML = html; }
+    function render(data) {
+      var rows = data.versions || [], html, n, v;
+      if (!rows.length) { showList('<p class="note">This form has no saved version yet.</p>'); return; }
+      html = '<table><tr><th>Version</th><th>Saved by</th><th>Saved at</th><th></th></tr>';
+      for (n = 0; n < rows.length; n++) {
+        v = rows[n];
+        html += '<tr><td><b>' + attr(v.version) + '</b>' + (v.active ? '<span class="ver-badge">Active</span>' : '') + '</td>' +
+          '<td>' + attr(v.by) + '</td><td>' + attr(v.at) + '</td>' +
+          '<td class="act"><button type="button" data-ver="' + attr(v.version) + '">Open</button></td></tr>';
+      }
+      showList(html + '</table>');
+    }
+    function readVersions() {
+      var job = verJob, doc, title, box, data;
+      if (!job) { return; }
+      try { doc = $("abapSink").contentWindow.document; title = String(doc.title || ""); } catch (e) { return; }
+      if (title === "ABAPPDF_VERSIONS_ERR") {
+        verJob = null; clearInterval(job.timer); box = doc.getElementById("versionMessage");
+        showList('<p class="note">' + attr(box ? (box.innerText || box.textContent) : "The versions could not be read.") + '</p>');
+        return;
+      }
+      if (title !== "ABAPPDF_VERSIONS") {
+        if (new Date().getTime() - job.at > 30000) {
+          verJob = null; clearInterval(job.timer); showList('<p class="note">The versions could not be read.</p>');
+        }
+        return;
+      }
+      verJob = null; clearInterval(job.timer);
+      try { data = JSON.parse(doc.getElementById("versionData").value); }
+      catch (e) { showList('<p class="note">The versions could not be read.</p>'); return; }
+      render(data);
+    }
+    window.abapVersionsLoaded = function () { setTimeout(readVersions, 0); };
+    function openPanel() {
+      var form = currentId ? findForm(currentId) : null, doc, job;
+      if (!form || !form.saved) { showToast("Save the form first. Its versions appear here after the first save."); return; }
+      if (saveJob || loadJob || verJob) { showToast("Please wait until the current request has finished."); return; }
+      $("versionTitle").innerHTML = "Versions of " + attr(currentId);
+      showList('<p class="note">Loading versions\u2026</p>');
+      panel.className = "drawer";
+      job = { id: currentId, at: new Date().getTime() };
+      if (window.ABAPPDF_VERSIONS) {
+        // Cloud: the versions come from the HTTP API, newest first; the newest is the active one.
+        verJob = job;
+        window.ABAPPDF_VERSIONS(job.id).then(function (rows) {
+          var list = [], n;
+          if (verJob !== job) { return; }
+          verJob = null;
+          rows = rows || [];
+          for (n = 0; n < rows.length; n++) {
+            list.push({ version: String(rows[n].version), by: rows[n].changedBy || "", at: formatTs(rows[n].changedAt), active: n === 0 });
+          }
+          render({ versions: list });
+        }, function (err) {
+          if (verJob !== job) { return; }
+          verJob = null;
+          showList('<p class="note">The versions could not be read: ' + attr(err && err.message || "") + '</p>');
+        });
+        return;
+      }
+      try {
+        doc = $("abapSink").contentWindow.document;
+        doc.open(); doc.write('<html><head><title>ABAPPDF_WAIT</title></head><body></body></html>'); doc.close();
+        $("abapVersId").value = currentId;
+        verJob = job;
+        job.timer = setInterval(readVersions, 150);
+        $("abapVers").submit();
+      } catch (e) {
+        if (job.timer) { clearInterval(job.timer); }
+        verJob = null;
+        showList('<p class="note">The versions could not be read: ' + attr(e.message) + '</p>');
+      }
+    }
+    btn = document.createElement("button");
+    btn.id = "btnVersions";
+    btn.type = "button";
+    btn.title = "Show the saved versions of this form";
+    btn.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>Versions';
+    $("btnSave").parentNode.insertBefore(btn, $("btnSave"));
+    btn.onclick = openPanel;
+    $("btnCloseVersions").onclick = closePanel;
+    panel.onclick = function (ev) {
+      var node = ev.target || ev.srcElement, ver, unsaved;
+      if (node === panel) { closePanel(); return; }
+      while (node && node !== panel && !(node.getAttribute && node.getAttribute("data-ver"))) { node = node.parentNode; }
+      if (!node || node === panel) { return; }
+      ver = node.getAttribute("data-ver");
+      try {
+        unsaved = capture() !== cleanStates[currentId] &&
+          !(oldDraft && oldDraft.id === currentId && capture() === oldDraft.state);
+      } catch (e) { unsaved = false; }
+      if (unsaved && !viewOnly && !window.confirm("You have unsaved changes. Discard them and open version " + ver + "?")) { return; }
+      closePanel();
+      window.ABAPPDF_LOAD_FORM(currentId, viewOnly, ver);
+    };
   }());
 })();
 </script>
@@ -6230,9 +6484,34 @@ function openForm(formName) {
     });
   }
   // Saved forms open through the HTTP API, not through sapevent LOAD_FORM.
-  window.ABAPPDF_LOAD_FORM = function (id, view) {
+  window.ABAPPDF_LOAD_FORM = function (id, view, ver) {
+    if (ver) { openVersion(id, !!view, String(ver)); return; }
     window.ABAPPDF_CLOUD_GO("EDIT", "form_id=" + encodeURIComponent(id) + (view ? "&pdf=X" : ""));
   };
+  window.ABAPPDF_VERSIONS = function (id) {
+    return api("GET", "/forms/" + encodeURIComponent(id) + "/versions");
+  };
+  // One version from the Versions panel. The newest version is the active one.
+  function openVersion(id, view, ver) {
+    var rows;
+    api("GET", "/forms/" + encodeURIComponent(id) + "/versions").then(function (list) {
+      rows = list || [];
+      return api("GET", "/forms/" + encodeURIComponent(id) + "/versions/" + encodeURIComponent(ver));
+    }).then(function (row) {
+      var data = fromTemplate(row);
+      var pointer = dataPointer(data);
+      data.version = String(row.version == null ? ver : row.version);
+      data.activeVersion = rows.length ? String(rows[0].version) : data.version;
+      if (!pointer) { return data; }
+      rememberSource(data.id, pointer);
+      return api("GET", "/data/" + encodeURIComponent(pointer.source) + "/" + encodeURIComponent(pointer.key)).then(function (live) {
+        data.sample = JSON.stringify(live, null, 2);
+        return data;
+      });
+    }).then(function (data) {
+      if (window.ABAPPDF_APPLY_LOADED) { window.ABAPPDF_APPLY_LOADED({ id: id, view: view, ver: ver }, data); }
+    }).catch(function (err) { note("Version " + ver + " could not be opened. " + (err.message || "")); });
+  }
   window.ABAPPDF_CLOUD_GO = function (action, query) {
     var f = qs(query);
     var name = String(action || "").toUpperCase();

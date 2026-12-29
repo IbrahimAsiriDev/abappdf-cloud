@@ -1,5 +1,5 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'abapPDF travel'
+@EndUserText.label: 'ABAPpdf travel'
 define root view entity ZI_ABAPPDF_TRAVEL
   as select from /dmo/travel as Travel
     left outer join zabappdf_tpdf as Pdf

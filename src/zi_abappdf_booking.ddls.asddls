@@ -1,5 +1,5 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'abapPDF booking'
+@EndUserText.label: 'ABAPpdf booking'
 define view entity ZI_ABAPPDF_BOOKING
   as select from /dmo/booking
   association to parent ZI_ABAPPDF_TRAVEL as _Travel

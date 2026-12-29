@@ -5,7 +5,7 @@
    <T100A>
     <ARBGB>ZABAPPDF</ARBGB>
     <MASTERLANG>E</MASTERLANG>
-    <STEXT>abapPDF messages</STEXT>
+    <STEXT>ABAPpdf messages</STEXT>
    </T100A>
    <T100>
     <T100><SPRSL>E</SPRSL><ARBGB>ZABAPPDF</ARBGB><MSGNR>001</MSGNR><TEXT>Form &amp;1 already exists</TEXT></T100>

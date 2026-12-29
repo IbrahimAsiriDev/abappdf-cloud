@@ -204,8 +204,12 @@ CLASS zcl_abappdf_api IMPLEMENTATION.
     IF lv_border_w = `0`.
       CLEAR lv_border_w.
     ENDIF.
+    DATA(lv_src) = ``.
+    IF lv_kind = 'image'.
+      lv_src = json_text( ir_node = ir_widget iv_name = 'imageSrc' ).
+    ENDIF.
     "Shapes (rectangle, line) have no text but still print their fill and border.
-    IF lv_text IS INITIAL AND lv_fill IS INITIAL AND lv_border_w IS INITIAL.
+    IF lv_text IS INITIAL AND lv_fill IS INITIAL AND lv_border_w IS INITIAL AND lv_src IS INITIAL.
       RETURN.
     ENDIF.
     DATA(lv_x) = json_text( ir_node = ir_widget iv_name = 'x' ).
@@ -262,6 +266,15 @@ CLASS zcl_abappdf_api IMPLEMENTATION.
     DATA(lv_body) = lv_text.
     IF lv_fmt IS NOT INITIAL.
       lv_body = |<span data-fmt="{ lv_fmt }">{ lv_text }</span>|.
+    ENDIF.
+    IF lv_src IS NOT INITIAL.
+      "Image: the engine reads src and object-fit from the <img> inside the box.
+      DATA(lv_fit) = to_lower( json_text( ir_node = ir_widget iv_name = 'imageFit' ) ).
+      IF lv_fit <> 'cover' AND lv_fit <> 'fill'.
+        lv_fit = 'contain'.
+      ENDIF.
+      REPLACE ALL OCCURRENCES OF '"' IN lv_src WITH '%22'.
+      lv_body = |<img src="{ lv_src }" style="width:100%;height:100%;object-fit:{ lv_fit }">|.
     ENDIF.
     DATA(lv_attrs) = ``.
     DATA(lv_ecc) = to_upper( json_text( ir_node = ir_widget iv_name = 'ecc' ) ).

@@ -1,5 +1,5 @@
 @AccessControl.authorizationCheck: #NOT_REQUIRED
-@EndUserText.label: 'abapPDF booking preview'
+@EndUserText.label: 'ABAPpdf booking preview'
 @Metadata.allowExtensions: true
 define view entity ZC_ABAPPDF_BOOKING
   as projection on ZI_ABAPPDF_BOOKING
